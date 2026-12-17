@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-Integrated CEDOC accident reporting prototype">
+  <title>AI-Integrated CEDOC | Incident Intelligence</title>
+  <style>
+    :root {
+      --ink: #172433;
+      --muted: #647486;
+      --line: #e2e8ef;
+      --surface: #ffffff;
+      --canvas: #f5f7fa;
+      --blue: #1769aa;
+      --blue-soft: #eaf3fb;
+      --green: #16734b;
+      --green-soft: #eaf6ef;
+      --amber: #966100;
+      --amber-soft: #fff5df;
+      --red: #b53e3e;
+      --red-soft: #fff0ef;
+      --shadow: 0 8px 25px rgba(24, 43, 62, .06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px; padding: 14px 28px;
+      background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+      color: white; background: var(--blue); font-weight: 800; letter-spacing: -.04em;
+    }
+    .brand strong { display: block; font-size: 15px; }
+    .brand small { color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .connection {
+      display: inline-flex; align-items: center; gap: 7px; color: var(--green);
+      background: var(--green-soft); padding: 8px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .role-select, .button {
+      border: 1px solid var(--line); border-radius: 9px; background: white;
+      color: var(--ink); padding: 9px 12px;
+    }
+    .button-primary { color: white; border-color: var(--blue); background: var(--blue); }
+    .button-small { padding: 7px 10px; font-size: 12px; }
+    .button:hover { filter: brightness(.97); }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1600px; margin: auto; }
+    aside { padding: 24px 14px; border-right: 1px solid var(--line); background: white; min-height: calc(100vh - 69px); }
+    .nav-label { margin: 4px 10px 10px; color: #8996a3; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px;
+      margin: 3px 0; border: 0; border-radius: 9px; color: #516172; background: transparent;
+      text-align: left; font-size: 13px;
+    }
+    .nav-item.active { color: var(--blue); background: var(--blue-soft); font-weight: 700; }
+    .nav-icon { width: 20px; text-align: center; font-weight: 800; }
+    main { min-width: 0; padding: 28px; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+    h1 { margin: 0 0 5px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 16px; }
+    p { margin: 0; }
+    .subhead { color: var(--muted); font-size: 13px; }
+    .eyebrow { margin-bottom: 7px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .grid { display: grid; gap: 16px; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+    .two-col { grid-template-columns: minmax(0, 1.45fr) minmax(280px, .85fr); }
+    .card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { margin: 8px 0 4px; font-size: 28px; font-weight: 750; letter-spacing: -.04em; }
+    .metric-note { color: var(--muted); font-size: 11px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
+    .tag {
+      display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue); font-size: 10px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .tag.warning { background: var(--amber-soft); color: var(--amber); }
+    .tag.danger { background: var(--red-soft); color: var(--red); }
+    .tag.success { background: var(--green-soft); color: var(--green); }
+    .chart { display: flex; align-items: end; gap: 12px; height: 165px; padding: 12px 4px 0; border-bottom: 1px solid var(--line); }
+    .bar-group { display: flex; flex: 1; height: 100%; flex-direction: column; justify-content: end; align-items: center; gap: 7px; }
+    .bar { width: min(34px, 85%); min-height: 7px; border-radius: 7px 7px 2px 2px; background: #68a8dc; }
+    .bar-label { color: var(--muted); font-size: 10px; }
+    .bar-value { color: var(--muted); font-size: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+    .legend span::before { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 3px; background: #68a8dc; content: ""; }
+    .insight { padding: 12px; border: 1px solid #f0dda9; border-radius: 10px; background: #fffbf0; }
+    .insight + .insight { margin-top: 9px; }
+    .insight strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .insight p { color: #637080; font-size: 11px; line-height: 1.5; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 10px 8px; border-bottom: 1px solid var(--line); color: #82909e; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    td { padding: 12px 8px; border-bottom: 1px solid #edf0f4; font-size: 12px; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    .case-id { color: var(--blue); font-weight: 800; }
+    .case-desc { display: block; max-width: 280px; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #526273; font-size: 12px; font-weight: 700; }
+    input, textarea, select.field-control {
+      width: 100%; padding: 11px 12px; border: 1px solid #d7dfe8; border-radius: 9px;
+      outline: none; color: var(--ink); background: white;
+    }
+    input:focus, textarea:focus, select.field-control:focus { border-color: #6da5d1; box-shadow: 0 0 0 3px #eaf3fb; }
+    textarea { min-height: 105px; resize: vertical; line-height: 1.5; }
+    .ai-box { margin-top: 15px; padding: 14px; border: 1px solid #cfe1f0; border-radius: 11px; background: #f4f9fd; }
+    .ai-box p { color: #516172; font-size: 12px; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .inline-check { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .inline-check input { width: auto; }
+    .narrative { min-height: 255px; }
+    .notice { margin: 12px 0; padding: 10px 12px; border-left: 3px solid #d49a28; border-radius: 5px; background: var(--amber-soft); color: #6c531b; font-size: 11px; line-height: 1.5; }
+    .risk-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #edf0f4; }
+    .risk-row:last-child { border-bottom: 0; }
+    .risk-row strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .risk-row small { color: var(--muted); font-size: 11px; }
+    .risk-score { color: var(--amber); font-size: 12px; font-weight: 800; }
+    .map-placeholder {
+      position: relative; display: grid; min-height: 260px; place-items: center; overflow: hidden;
+      border: 1px solid #dfe7ec; border-radius: 11px;
+      background:
+        linear-gradient(32deg, transparent 45%, #dce8e3 46%, #dce8e3 48%, transparent 49%),
+        linear-gradient(145deg, transparent 40%, #dce8e3 41%, #dce8e3 43%, transparent 44%),
+        repeating-linear-gradient(0deg, transparent 0 35px, #e8eef0 36px 37px),
+        repeating-linear-gradient(90deg, transparent 0 45px, #e8eef0 46px 47px), #f5f8f6;
+    }
+    .map-note { position: absolute; left: 12px; bottom: 10px; padding: 6px 8px; border-radius: 6px; background: white; color: var(--muted); font-size: 10px; }
+    .pin { position: absolute; display: grid; width: 32px; height: 32px; place-items: center; border: 3px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 3px 9px #4455; color: white; font-size: 10px; font-weight: 800; }
+    .pin span { transform: rotate(45deg); }
+    .pin.red { top: 28%; left: 58%; background: #cf5252; }
+    .pin.amber { top: 56%; left: 36%; background: #d69a25; }
+    .pin.blue { top: 43%; left: 76%; background: #398ac1; }
+    .small-muted { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 10; max-width: 340px;
+      padding: 12px 15px; border-radius: 10px; color: white; background: #20384e;
+      box-shadow: 0 8px 22px #0002; font-size: 13px; opacity: 0; transform: translateY(8px);
+      pointer-events: none; transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .privacy { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    @media (max-width: 1000px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .topbar { padding: 12px 15px; }
+      .top-actions { gap: 6px; }
+      .connection { font-size: 0; padding: 10px; }
+      .connection .dot { width: 9px; height: 9px; }
+      .role-select { max-width: 130px; font-size: 11px; }
+      .layout { display: block; }
+      aside { display: flex; gap: 4px; min-height: auto; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .nav-label { display: none; }
+      .nav-item { flex: 0 0 auto; width: auto; margin: 0; white-space: nowrap; }
+      main { padding: 20px 14px; }
+      .page-head { align-items: flex-start; }
+      .page-head > .button { font-size: 11px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .metrics { gap: 10px; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <strong>AI-Integrated CEDOC</strong>
+        <small>Incident Reporting & Coordination</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="connection" id="connection"><span class="dot"></span><span id="connectionText">Online demo</span></div>
+      <select class="role-select" id="roleSelect" aria-label="Demo role">
+        <option>Call Taker</option><option>Dispatcher</option><option>Administrator</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Main navigation">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+      <button class="nav-item" data-page="intake"><span class="nav-icon">＋</span>Incident Intake</button>
+      <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span>Monthly Reports</button>
+      <button class="nav-item" data-page="hotspots"><span class="nav-icon">⌖</span>Hotspot Advisor</button>
+      <div class="nav-label" style="margin-top:24px">Safeguards</div>
+      <button class="nav-item" data-page="privacy"><span class="nav-icon">▣</span>Privacy & Review</button>
+    </aside>
+
+    <main>
+      <section class="section active" id="dashboard">
+        <div class="page-head">
+          <div><div class="eyebrow">Operations overview</div><h1>Incident dashboard</h1><p class="subhead">Demo records and simulated AI insights for staff review.</p></div>
+          <button class="button button-primary" data-go="intake">＋ New incident</button>
+        </div>
+
+        <div class="grid metrics">
+          <div class="card"><div class="metric-label">Incidents this month</div><div class="metric-value" id="totalMetric">128</div><div class="metric-note">Sample dashboard total</div></div>
+          <div class="card"><div class="metric-label">Awaiting staff review</div><div class="metric-value" id="reviewMetric">3</div><div class="metric-note">AI outputs are not confirmed</div></div>
+          <div class="card"><div class="metric-label">Urgent flags</div><div class="metric-value">7</div><div class="metric-note">Suggestions, not dispatch commands</div></div>
+          <div class="card"><div class="metric-label">Connectivity</div><div class="metric-value" style="font-size:22px">Local demo</div><div class="metric-note">No backend connection configured</div></div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card">
+            <div class="card-head"><div><h2>Monthly incident activity</h2><p class="small-muted" style="margin-top:5px">Illustrative sample totals</p></div><span class="tag">Demo data</span></div>
+            <div class="chart" aria-label="Monthly incident activity chart">
+              <div class="bar-group"><span class="bar-value">72</span><div class="bar" style="height:46%"></div><span class="bar-label">Jan</span></div>
+              <div class="bar-group"><span class="bar-value">84</span><div class="bar" style="height:55%"></div><span class="bar-label">Feb</span></div>
+              <div class="bar-group"><span class="bar-value">78</span><div class="bar" style="height:51%"></div><span class="bar-label">Mar</span></div>
+              <div class="bar-group"><span class="bar-value">96</span><div class="bar" style="height:63%"></div><span class="bar-label">Apr</span></div>
+              <div class="bar-group"><span class="bar-value">103</span><div class="bar" style="height:68%"></div><span class="bar-label">May</span></div>
+              <div class="bar-group"><span class="bar-value">128</span><div class="bar" style="height:85%"></div><span class="bar-label">Jun</span></div>
+            </div>
+            <div class="legend"><span>Recorded incidents</span><span style="color:#8996a3">Sample visualization only</span></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>AI hotspot watch</h2><p class="small-muted" style="margin-top:5px">Requires dispatcher verification</p></div><span class="tag warning">Suggestions</span></div>
+            <div class="insight"><strong>Central Market Road</strong><p>Sample records show repeat traffic incidents around 17:00-19:00. Check current road conditions before acting.</p></div>
+            <div class="insight"><strong>Riverside Barangay</strong><p>Two illustrative reports mention flooding and vehicle obstruction. Confirm location and hazard status.</p></div>
+            <button class="button button-small" style="margin-top:12px" data-go="hotspots">Review hotspot advisor</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div><h2>Recent incidents</h2><p class="small-muted" style="margin-top:5px">Sample records for the prototype</p></div><span class="tag">Not live records</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Case ID</th><th>Incident</th><th>Barangay</th><th>Type</th><th>Review status</th></tr></thead>
+            <tbody id="incidentRows">
+              <tr><td class="case-id">DEMO-1042</td><td><span class="case-desc">Two-vehicle collision, smoke reported</span></td><td>Central</td><td>Traffic</td><td><span class="tag warning">Needs review</span></td></tr>
+              <tr><td class="case-id">DEMO-1041</td><td><span class="case-desc">Medical assistance requested near the market</span></td><td>Market</td><td>Medical</td><td><span class="tag success">Staff confirmed</span></td></tr>
+              <tr><td class="case-id">DEMO-1040</td><td><span class="case-desc">Water entering homes after heavy rain</span></td><td>Riverside</td><td>General accident</td><td><span class="tag warning">Needs review</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="section" id="intake">
+        <div class="page-head"><div><div class="eyebrow">Call intake</div><h1>New incident</h1><p class="subhead">Enter a report, then review AI suggestions before saving.</p></div></div>
+        <div class="grid two-col">
+          <div class="card">
+            <div class="card-head"><div><h2>Incident details</h2><p class="small-muted" style="margin-top:5px">Use fictional information in this prototype.</p></div><span class="tag">Local demo</span></div>
+            <form id="incidentForm">
+              <div class="form-grid">
+                <div class="field"><label for="caller">Caller name or reference</label><input id="caller" placeholder="Optional demo reference"></div>
+                <div class="field"><label for="barangay">Barangay / location</label><input id="barangay" placeholder="e.g. Central" required></div>
+                <div class="field"><label for="time">Incident time</label><input id="time" type="datetime-local"></div>
+                <div class="field"><label for="type">Case type</label><select class="field-control" id="type"><option>Unclassified</option><option>Medical</option><option>Fire</option><option>Traffic</option><option>General accident</option></select></div>
+                <div class="field full"><label for="description">Incident description</label><textarea id="description" placeholder="Describe what the caller reports. Avoid unnecessary personal or medical details." required></textarea></div>
+              </div>
+              <div class="actions">
+                <button class="button button-primary" type="button" id="analyzeBtn">Analyze description</button>
+                <button class="button" type="submit">Save demo record</button>
+              </div>
+              <label class="inline-check"><input type="checkbox" id="confirmCheck"> I reviewed the suggestion and confirm this demo record.</label>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>AI triage suggestion</h2><p class="small-muted" style="margin-top:5px">Simulated rules-based demo, not a live AI service.</p></div><span class="tag warning">Staff review required</span></div>
+            <div id="triageResult" class="ai-box"><p>Enter a description and select <strong>Analyze description</strong>. Suggested category, urgency indicators, and missing fields will appear here. Do not use this demo for real dispatch decisions.</p></div>
+            <div class="notice">The prototype does not dispatch responders or determine medical priority. A trained, authorized staff member must assess and confirm every suggestion.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reports">
+        <div class="page-head"><div><div class="eyebrow">Reporting</div><h1>Monthly narrative report</h1><p class="subhead">Generate an editable draft from the prototype's sample records.</p></div><button class="button button-primary" id="generateReport">Generate draft</button></div>
+        <div class="grid two-col">
+          <div class="card">
+            <div class="card-head"><div><h2>Editable narrative draft</h2><p class="small-muted" style="margin-top:5px">Review all figures and wording before export.</p></div><span class="tag warning">Draft, not verified</span></div>
+            <textarea id="narrative" class="narrative" aria-label="Editable monthly narrative report"></textarea>
+            <div class="actions"><button class="button" id="printReport">Print / Save as PDF</button><button class="button" id="copyReport">Copy draft</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Draft contents</h2><p class="small-muted" style="margin-top:5px">Prototype reporting scope</p></div></div>
+            <div class="risk-row"><div><strong>Monthly totals</strong><small>Illustrative counts by incident class</small></div><span class="tag">Included</span></div>
+            <div class="risk-row"><div><strong>Category breakdown</strong><small>Medical, fire, traffic, general accident</small></div><span class="tag">Included</span></div>
+            <div class="risk-row"><div><strong>Barangay frequencies</strong><small>Sample location summary</small></div><span class="tag">Included</span></div>
+            <div class="risk-row"><div><strong>Notable incidents</strong><small>Must be verified against authorized records</small></div><span class="tag warning">Review</span></div>
+            <div class="notice">A4/PDF export here uses your browser's print dialog. This demo does not retrieve accident_cases, medical_reports, fire_reports, or traffic_reports from MySQL.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="hotspots">
+        <div class="page-head"><div><div class="eyebrow">Spatial risk advisor</div><h1>Hotspot & hazard advisor</h1><p class="subhead">Illustrative patterns for dispatch and planning review.</p></div><span class="tag warning">Verify before action</span></div>
+        <div class="grid two-col">
+          <div class="card">
+            <div class="card-head"><div><h2>Incident cluster preview</h2><p class="small-muted" style="margin-top:5px">Decorative schematic, not a geographic map.</p></div><span class="tag">Sample only</span></div>
+            <div class="map-placeholder" aria-label="Illustrative non-geographic hotspot diagram">
+              <div class="pin red"><span>5</span></div><div class="pin amber"><span>3</span></div><div class="pin blue"><span>2</span></div>
+              <span class="map-note">No live location data. Replace with verified CEDOC map integration.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Pattern suggestions</h2><p class="small-muted" style="margin-top:5px">Based on fabricated prototype examples.</p></div></div>
+            <div class="risk-row"><div><strong>Central Market Road</strong><small>Traffic reports; suggested peak 17:00-19:00</small></div><span class="risk-score">Review</span></div>
+            <div class="risk-row"><div><strong>Riverside Barangay</strong><small>Flooding mentions and vehicle obstruction</small></div><span class="risk-score">Review</span></div>
+            <div class="risk-row"><div><strong>North Junction</strong><small>Several sample multi-vehicle descriptions</small></div><span class="risk-score">Review</span></div>
+            <div class="notice">Location clusters can be misleading when reports are incomplete, duplicated, or geocoded incorrectly. Confirm records and local conditions before operational use.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="privacy">
+        <div class="page-head"><div><div class="eyebrow">Governance</div><h1>Privacy, review & safeguards</h1><p class="subhead">Prototype controls and deployment considerations.</p></div></div>
+        <div class="grid two-col">
+          <div class="card">
+            <div class="card-head"><div><h2>Human verification workflow</h2><p class="small-muted" style="margin-top:5px">AI output is advisory only.</p></div><span class="tag success">Review-first</span></div>
+            <div class="risk-row"><div><strong>1. Staff enters incident information</strong><small>Limit entry to details needed for operations.</small></div><span class="tag">Input</span></div>
+            <div class="risk-row"><div><strong>2. System presents suggestions</strong><small>Category, possible urgency indicators, missing details.</small></div><span class="tag warning">Suggestion</span></div>
+            <div class="risk-row"><div><strong>3. Authorized staff verifies</strong><small>Correct, reject, or add context before record actions.</small></div><span class="tag">Human review</span></div>
+            <div class="risk-row"><div><strong>4. Authorized workflow continues</strong><small>Saving, dispatching, and exporting remain staff decisions.</small></div><span class="tag success">Confirmed</span></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Privacy & access notes</h2><p class="small-muted" style="margin-top:5px">Deployment requirements, not a legal certification.</p></div><span class="tag warning">Configure in backend</span></div>
+            <p class="small-muted">This static prototype has no real authentication, role enforcement, encrypted database, audit logging, or RA 10173 compliance controls. The role selector is only a visual demo.</p>
+            <div class="notice">Before using real data, implement authenticated accounts, server-side role permissions, secure transport, database access controls, retention rules, audit logs, and privacy review appropriate to the Data Privacy Act of 2012.</div>
+            <div class="risk-row"><div><strong>Offline-ready demo behavior</strong><small>Interface and sample workflows run locally after page load.</small></div><span class="tag success">Browser local</span></div>
+            <div class="risk-row"><div><strong>Existing MySQL / LAN integration</strong><small>Requires a secure backend API; never expose DB credentials in this page.</small></div><span class="tag warning">Not connected</span></div>
+            <div class="risk-row"><div><strong>AI service outage fallback</strong><small>Manual recording, search, validation, and reporting should remain available.</small></div><span class="tag">Design target</span></div>
+          </div>
+        </div>
+        <div class="privacy"><strong>Prototype privacy notice:</strong> Avoid entering personal, patient, or real incident information. Data entered in this demo is held only in the current browser page and is not sent to a server by this code.</div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const navItems = document.querySelectorAll(".nav-item");
+  const sections = document.querySelectorAll(".section");
+  const toast = document.getElementById("toast");
+  let toastTimer;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+
+  function goToPage(page) {
+    sections.forEach(section => section.classList.toggle("active", section.id === page));
+    navItems.forEach(item => item.classList.toggle("active", item.dataset.page === page));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navItems.forEach(item => item.addEventListener("click", () => goToPage(item.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => goToPage(button.dataset.go)));
+
+  function triageDescription(text) {
+    const value = text.toLowerCase();
+    const matches = [];
+    const add = (label, words) => { if (words.some(word => value.includes(word))) matches.push(label); };
+
+    add("Fire", ["fire", "flame", "burning", "smoke"]);
+    add("Traffic", ["vehicle", "car", "truck", "motorcycle", "collision", "crash", "road"]);
+    add("Medical", ["injured", "unconscious", "breathing", "medical", "bleeding", "sick"]);
+    add("General accident", ["flood", "fallen", "collapse", "hazard", "trapped", "entrapment"]);
+
+    let category = matches[0] || "General accident";
+    if (matches.length > 1) category = "Multi-hazard - " + matches.join(" + ");
+
+    const urgentTerms = ["smoke", "entrap", "trapped", "unconscious", "not breathing", "multiple vehicles", "explosion", "fire"];
+    const flags = urgentTerms.filter(term => value.includes(term));
+    const missing = [];
+    if (!document.getElementById("barangay").value.trim()) missing.push("location / barangay");
+    if (!text.trim()) missing.push("incident description");
+    if (!document.getElementById("time").value) missing.push("incident time");
+
+    return { category, flags, missing };
+  }
+
+  document.getElementById("analyzeBtn").addEventListener("click", () => {
+    const description = document.getElementById("description").value.trim();
+    const result = triageDescription(description);
+    const container = document.getElementById("triageResult");
+    const alerts = result.flags.length
+      ? `<p style="margin-top:8px"><strong>Possible urgency indicators:</strong> ${result.flags.join(", ")}. Staff must assess directly.</p>`
+      : `<p style="margin-top:8px"><strong>Urgency indicators:</strong> No listed keyword detected. This does not establish that the incident is non-urgent.</p>`;
+    const missing = result.missing.length
+      ? `<p style="margin-top:8px"><strong>Check missing details:</strong> ${result.missing.join(", ")}.</p>`
+      : `<p style="margin-top:8px"><strong>Required-field check:</strong> Basic demo fields appear complete.</p>`;
+    container.innerHTML = `<p><strong>Suggested category:</strong> ${escapeHtml(result.category)}</p>${alerts}${missing}<p style="margin-top:10px"><strong>Decision:</strong> Suggestion only. Confirm or correct it before saving.</p>`;
+    if (!result.category.startsWith("Multi-hazard")) {
+      const select = document.getElementById("type");
+      const option = [...select.options].find(item => item.text.toLowerCase() === result.category.toLowerCase());
+      if (option) select.value = option.text;
+    }
+    document.getElementById("confirmCheck").checked = false;
+  });
+
+  function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  document.getElementById("incidentForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const description = document.getElementById("description").value.trim();
+    const barangay = document.getElementById("barangay").value.trim();
+    if (!description || !barangay) {
+      showToast("Enter an incident description and location first.");
+      return;
+    }
+    if (!document.getElementById("confirmCheck").checked) {
+      showToast("Review and confirm the suggestion before saving.");
+      return;
+    }
+
+    const id = "DEMO-" + (1043 + document.querySelectorAll("#incidentRows tr").length - 3);
+    const row = document.createElement("tr");
+    row.innerHTML = `<td class="case-id">${id}</td><td><span class="case-desc"></span></td><td></td><td></td><td><span class="tag success">Staff confirmed</span></td>`;
+    row.querySelector(".case-desc").textContent = description;
+    row.children[2].textContent = barangay;
+    row.children[3].textContent = document.getElementById("type").value;
+    document.getElementById("incidentRows").prepend(row);
+    document.getElementById("totalMetric").textContent = Number(document.getElementById("totalMetric").textContent) + 1;
+    document.getElementById("reviewMetric").textContent = Math.max(0, Number(document.getElementById("reviewMetric").textContent) - 1);
+    event.target.reset();
+    document.getElementById("triageResult").innerHTML = "<p>Record saved to the visible demo table. It was not sent to a database.</p>";
+    showToast("Saved in this page's demo table only.");
+  });
+
+  const reportDraft =
+`AI-INTEGRATED CEDOC
+MONTHLY INCIDENT NARRATIVE - DEMO DRAFT
+
+Reporting period: June (illustrative sample)
+
+SUMMARY
+The prototype dashboard displays 128 sample incidents for the selected month. This count is fabricated for demonstration and must not be treated as an official CEDOC total.
+
+CATEGORY BREAKDOWN
+Traffic: 46 sample reports
+Medical: 38 sample reports
+General accident: 31 sample reports
+Fire: 13 sample reports
+
+LOCATION FREQUENCIES
+Central: 34 sample reports
+Market: 27 sample reports
+Riverside: 22 sample reports
+Other locations: 45 sample reports
+
+NOTABLE ITEMS FOR STAFF REVIEW
+Sample descriptions include a multi-vehicle collision with a smoke mention and reports of water entering homes near Riverside. These are illustrative examples only. Verify case records, incident details, and operational status before including them in an official report.
+
+AI-ASSISTED OBSERVATIONS
+The demonstration suggests reviewing traffic reports around Central Market Road during the 17:00-19:00 period. This is a simulated pattern, not a validated spatial analysis or dispatch recommendation.
+
+HUMAN REVIEW
+Prepared as an editable draft for authorized CEDOC staff. Confirm source data, classifications, totals, and privacy requirements before approval, distribution, or export.
+
+DATA NOTE
+This static prototype does not connect to accident_cases, medical_reports, fire_reports, traffic_reports, MySQL, or a live AI service.`;
+
+  document.getElementById("narrative").value = reportDraft;
+  document.getElementById("generateReport").addEventListener("click", () => {
+    document.getElementById("narrative").value = reportDraft;
+    showToast("Illustrative report draft generated. Verify before use.");
+  });
+  document.getElementById("printReport").addEventListener("click", () => window.print());
+  document.getElementById("copyReport").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("narrative").value);
+      showToast("Draft copied to clipboard.");
+    } catch {
+      document.getElementById("narrative").select();
+      showToast("Select and copy the draft manually.");
+    }
+  });
+
+  function updateConnection() {
+    const online = navigator.onLine;
+    document.getElementById("connectionText").textContent = online ? "Online demo" : "Offline demo";
+    document.getElementById("connection").style.color = online ? "var(--green)" : "var(--amber)";
+    document.getElementById("connection").style.background = online ? "var(--green-soft)" : "var(--amber-soft)";
+  }
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+  updateConnection();
+
+  document.getElementById("roleSelect").addEventListener("change", event => {
+    showToast(`${event.target.value} demo view selected. This selector does not enforce access permissions.`);
+  });
+</script>
+</body>
+</html>
