@@ -3,38 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-Integrated CEDOC — Intelligent Accident Recording, Reporting & Decision Support</title>
+<title>AI-Integrated CEDOC — Intelligent Accident Recording, Reporting & Decision-Support</title>
 <script src="https://cdn.tailwindcss.com/3.4.5"></script>
 <style>
-  .tab-btn{padding:.75rem 1rem;border-radius:.75rem;font-weight:600;font-size:.875rem;background:#e2e8f0;color:#334155;transition:all .15s;white-space:nowrap}
+  .tab-btn{padding:.6rem .9rem;border-radius:.7rem;font-weight:600;font-size:.8rem;background:#e2e8f0;color:#334155;transition:all .15s;white-space:nowrap}
   .tab-btn:hover{background:#cbd5e1}
   .tab-btn.active{background:#0284c7;color:#fff}
   .tab-btn:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px}
   select,input,textarea{font-size:1rem}
-  .bar-track{height:.75rem;background:#e2e8f0;border-radius:9999px;overflow:hidden}
+  label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.25rem;color:#334155}
+  .bar-track{height:.7rem;background:#e2e8f0;border-radius:9999px;overflow:hidden}
   .bar-fill{height:100%;border-radius:9999px;transition:width .4s}
-  .nav-btn{padding:.5rem .875rem;border-radius:.625rem;font-weight:600;font-size:.875rem;background:rgba(255,255,255,.1);color:#e2e8f0;transition:background .15s,color .15s}
+  .nav-btn{padding:.5rem .875rem;border-radius:.625rem;font-weight:600;font-size:.8rem;background:rgba(255,255,255,.1);color:#e2e8f0;transition:background .15s,color .15s}
   .nav-btn:hover{background:rgba(255,255,255,.2);color:#fff}
   .nav-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
-  label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.25rem;color:#334155}
+  .pill{font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:9999px}
+  .ai-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.68rem;font-weight:700;padding:.15rem .45rem;border-radius:.4rem;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+  .confirm-bar{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:.75rem;padding:.6rem .8rem;font-size:.8rem}
+  @media print { .no-print{display:none!important} body{background:#fff} }
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-<header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+<header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 no-print">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="w-10 h-10 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" class="w-10 h-10 shrink-0" aria-hidden="true">
       <rect width="64" height="64" rx="14" fill="#0f172a"/>
       <path d="M32 12 L50 24 V40 L32 52 L14 40 V24 Z" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
       <circle cx="32" cy="32" r="7" fill="#38bdf8"/>
       <path d="M32 20 v6 M32 38 v6 M20 32 h6 M38 32 h6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
-    <div class="flex-1 min-w-[160px]">
+    <div class="flex-1 min-w-[170px]">
       <h1 class="text-lg sm:text-xl font-bold leading-tight">AI-Integrated CEDOC</h1>
-      <p class="text-[11px] sm:text-xs text-slate-300">Intelligent Accident Recording, Reporting &amp; Decision-Support</p>
+      <p class="text-[11px] text-slate-300">Intelligent Accident Recording, Reporting &amp; Decision-Support</p>
     </div>
-    <span id="ai-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">AI online</span>
-    <span id="role-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40"></span>
+    <span id="ai-pill" class="pill bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">AI online</span>
+    <span id="role-badge" class="pill hidden bg-sky-500/20 text-sky-200 border border-sky-400/40"></span>
     <nav id="top-nav" class="flex items-center gap-2">
       <button id="nav-home" class="nav-btn" type="button">Home</button>
       <button id="nav-dashboard" class="nav-btn hidden" type="button">Dashboard</button>
@@ -51,7 +55,7 @@
     <div class="bg-gradient-to-br from-slate-900 to-sky-800 text-white rounded-3xl p-8 sm:p-12 mb-8">
       <p class="text-sky-300 text-sm font-semibold mb-2 uppercase tracking-wide">Central Emergency and Disaster Operations Center</p>
       <h2 class="text-3xl sm:text-4xl font-bold mb-4 max-w-3xl">Faster incident triage, clearer reports, smarter hotspots — with humans in control.</h2>
-      <p class="text-slate-200 max-w-2xl mb-6">A lightweight, decision-support extension of CEDOC's Accident Recording and Reporting System. AI outputs are suggestions and drafts only; authorized personnel retain final authority over categorization, dispatch, and official reporting.</p>
+      <p class="text-slate-200 max-w-2xl mb-6">A lightweight decision-support extension of CEDOC's Accident Recording and Reporting System. AI outputs are suggestions and drafts only; authorized personnel retain final authority over categorization, dispatch, and official reporting.</p>
       <div class="flex flex-wrap gap-3">
         <button id="home-cta" class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-6 py-3 rounded-xl transition" type="button">Get started — Log in</button>
         <button id="home-tour" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl transition" type="button">Explore features</button>
@@ -59,47 +63,23 @@
     </div>
 
     <div id="features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">🗂️</div>
-        <h3 class="font-semibold mb-1">Centralized Case Management</h3>
-        <p class="text-sm text-slate-600">One secure, role-based repository for accident, medical, fire, and traffic records — replacing fragmented spreadsheets.</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">🚨</div>
-        <h3 class="font-semibold mb-1">AI Triage &amp; Smart Categorization</h3>
-        <p class="text-sm text-slate-600">Suggests a case category, flags missing required details, and highlights urgent multi-hazard cues during encoding.</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">📄</div>
-        <h3 class="font-semibold mb-1">AI Monthly Narrative Report</h3>
-        <p class="text-sm text-slate-600">Aggregates monthly totals, category breakdowns, barangay frequencies, and notable incidents into an editable draft.</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">📍</div>
-        <h3 class="font-semibold mb-1">Spatial Hotspot &amp; Hazard Risk Advisor</h3>
-        <p class="text-sm text-slate-600">Surfaces recurring accident-prone barangays, peak incident hours, and emerging hazard clusters.</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">✅</div>
-        <h3 class="font-semibold mb-1">Human-in-the-Loop</h3>
-        <p class="text-sm text-slate-600">Every AI output is editable and requires explicit verification before it can be saved, dispatched, or reported.</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow p-5">
-        <div class="text-2xl mb-2">🛡️</div>
-        <h3 class="font-semibold mb-1">RA 10173 Privacy &amp; Audit</h3>
-        <p class="text-sm text-slate-600">Role-based access, session audit logging, and data-minimization practices aligned with the Data Privacy Act of 2012.</p>
-      </div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">🗂️</div><h3 class="font-semibold mb-1">Centralized Case Management</h3><p class="text-sm text-slate-600">One secure, role-based repository for accident, medical, fire, and traffic records — replacing fragmented spreadsheets.</p></div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">🚨</div><h3 class="font-semibold mb-1">AI Triage &amp; Smart Categorization</h3><p class="text-sm text-slate-600">Suggests a case category, flags missing required details, and highlights urgent multi-hazard cues during encoding.</p></div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">📄</div><h3 class="font-semibold mb-1">AI Monthly Narrative Report</h3><p class="text-sm text-slate-600">Aggregates monthly totals, category breakdowns, barangay frequencies, and notable incidents into an editable draft.</p></div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">📍</div><h3 class="font-semibold mb-1">Spatial Hotspot &amp; Hazard Risk Advisor</h3><p class="text-sm text-slate-600">Surfaces recurring accident-prone barangays, peak incident hours, and emerging hazard clusters.</p></div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">✅</div><h3 class="font-semibold mb-1">Human-in-the-Loop</h3><p class="text-sm text-slate-600">Every AI output is editable and requires explicit verification before it can be saved, dispatched, or reported.</p></div>
+      <div class="bg-white rounded-2xl shadow p-5"><div class="text-2xl mb-2">🛡️</div><h3 class="font-semibold mb-1">RA 10173 Privacy &amp; Audit</h3><p class="text-sm text-slate-600">Role-based access, session audit logging, and data-minimization aligned with the Data Privacy Act of 2012.</p></div>
     </div>
 
     <div class="grid sm:grid-cols-4 gap-3 mb-8">
-      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Human Control</p><p class="text-xs text-slate-500 mt-1">AI suggests, staff decide</p></div>
-      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Local Resilience</p><p class="text-xs text-slate-500 mt-1">Works offline on CEDOC LAN</p></div>
-      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Data Privacy</p><p class="text-xs text-slate-500 mt-1">Necessary data only</p></div>
-      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Affordability</p><p class="text-xs text-slate-500 mt-1">Fits existing Windows PCs</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase text-sky-700">Human Control</p><p class="text-xs text-slate-500 mt-1">AI suggests, staff decide</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase text-sky-700">Local Resilience</p><p class="text-xs text-slate-500 mt-1">Works offline on CEDOC LAN</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase text-sky-700">Data Privacy</p><p class="text-xs text-slate-500 mt-1">Necessary data only</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase text-sky-700">Affordability</p><p class="text-xs text-slate-500 mt-1">Fits existing Windows PCs</p></div>
     </div>
 
     <div class="bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-3 text-sm">
-      <strong>Prototype notice:</strong> AI suggestions are simulated in-browser. No data leaves your device and nothing is written to a production database. In deployment, core recording, search, and manual reporting continue to operate on CEDOC's LAN and MySQL server even if AI or internet services are unavailable.
+      <strong>Prototype notice:</strong> AI suggestions are simulated in-browser. No data leaves your device. In deployment, core recording, search, and manual reporting continue on CEDOC's LAN and MySQL server even if AI or internet services are unavailable.
     </div>
   </section>
 
@@ -108,7 +88,7 @@
     <div class="max-w-md mx-auto">
       <div class="bg-white rounded-2xl shadow p-6 sm:p-8">
         <h2 class="text-2xl font-bold mb-1">Log in</h2>
-        <p class="text-sm text-slate-500 mb-6">Demo accounts — any username and password (4+ characters) work. Your selected role determines which modules are available.</p>
+        <p class="text-sm text-slate-500 mb-6">Demo accounts — any username and password (4+ characters). The selected role determines which modules are available.</p>
         <form id="login-form" class="space-y-4" novalidate>
           <div>
             <label for="login-role">Role</label>
@@ -133,7 +113,7 @@
           <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition">Log in</button>
         </form>
         <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">
-          <strong class="text-slate-700">RA 10173 notice:</strong> CEDOC processes sensitive personal, medical, and incident information. Access is restricted to authorized personnel, and all AI outputs are labeled as suggestions requiring human verification.
+          <strong class="text-slate-700">RA 10173 notice:</strong> CEDOC processes sensitive personal, medical, and incident information. Access is restricted to authorized personnel; all AI outputs are labeled as suggestions requiring human verification.
         </div>
       </div>
     </div>
@@ -154,38 +134,16 @@
     <!-- ---------- OVERVIEW ---------- -->
     <div id="panel-overview" class="tab-panel">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        <div class="bg-white rounded-2xl shadow p-5">
-          <p class="text-xs font-semibold text-slate-500 uppercase">Total cases</p>
-          <p id="kpi-total" class="text-3xl font-bold text-slate-800">0</p>
-        </div>
-        <div class="bg-white rounded-2xl shadow p-5">
-          <p class="text-xs font-semibold text-slate-500 uppercase">Open / dispatched</p>
-          <p id="kpi-open" class="text-3xl font-bold text-amber-600">0</p>
-        </div>
-        <div class="bg-white rounded-2xl shadow p-5">
-          <p class="text-xs font-semibold text-slate-500 uppercase">Resolved</p>
-          <p id="kpi-resolved" class="text-3xl font-bold text-emerald-600">0</p>
-        </div>
-        <div class="bg-white rounded-2xl shadow p-5">
-          <p class="text-xs font-semibold text-slate-500 uppercase">Critical</p>
-          <p id="kpi-critical" class="text-3xl font-bold text-red-600">0</p>
-        </div>
+        <div class="bg-white rounded-2xl shadow p-5"><p class="text-xs font-semibold text-slate-500 uppercase">Total cases</p><p id="kpi-total" class="text-3xl font-bold">0</p></div>
+        <div class="bg-white rounded-2xl shadow p-5"><p class="text-xs font-semibold text-slate-500 uppercase">Open / dispatched</p><p id="kpi-open" class="text-3xl font-bold text-amber-600">0</p></div>
+        <div class="bg-white rounded-2xl shadow p-5"><p class="text-xs font-semibold text-slate-500 uppercase">Resolved</p><p id="kpi-resolved" class="text-3xl font-bold text-emerald-600">0</p></div>
+        <div class="bg-white rounded-2xl shadow p-5"><p class="text-xs font-semibold text-slate-500 uppercase">Critical</p><p id="kpi-critical" class="text-3xl font-bold text-red-600">0</p></div>
       </div>
-
       <div class="grid lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold mb-3">Cases by category</h3>
-          <div id="ov-cats" class="space-y-3"></div>
-        </div>
-        <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold mb-3">Recent incidents</h3>
-          <div id="ov-recent" class="space-y-2"></div>
-        </div>
+        <div class="bg-white rounded-2xl shadow p-5"><h3 class="font-bold mb-3">Cases by category</h3><div id="ov-cats" class="space-y-3"></div></div>
+        <div class="bg-white rounded-2xl shadow p-5"><h3 class="font-bold mb-3">Recent incidents</h3><div id="ov-recent" class="space-y-2"></div></div>
       </div>
-
-      <div class="bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-3 text-sm mt-5">
-        AI outputs are suggestions only. Final categorization, responder dispatch, and official monthly reporting remain under the authority of trained CEDOC personnel.
-      </div>
+      <div class="confirm-bar mt-5"><strong>Human-in-the-loop:</strong> AI outputs are suggestions only. Final categorization, responder dispatch, and official monthly reporting remain under the authority of trained CEDOC personnel.</div>
     </div>
 
     <!-- ---------- CASE RECORDS ---------- -->
@@ -196,35 +154,20 @@
             <label for="rec-search">Search</label>
             <input id="rec-search" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="ID, description, location, caller…" />
           </div>
-          <div>
-            <label for="rec-filter-type">Type</label>
-            <select id="rec-filter-type" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-          </div>
-          <div>
-            <label for="rec-filter-status">Status</label>
-            <select id="rec-filter-status" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-          </div>
+          <div><label for="rec-filter-type">Type</label><select id="rec-filter-type" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select></div>
+          <div><label for="rec-filter-status">Status</label><select id="rec-filter-status" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select></div>
+          <button id="rec-export" class="bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold px-4 py-2 rounded-lg" type="button">Export CSV</button>
         </div>
-
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
-            <thead>
-              <tr class="text-left text-slate-500 border-b border-slate-200">
-                <th class="py-2 pr-3 font-semibold">Case ID</th>
-                <th class="py-2 pr-3 font-semibold">Date / time</th>
-                <th class="py-2 pr-3 font-semibold">Type</th>
-                <th class="py-2 pr-3 font-semibold">Barangay</th>
-                <th class="py-2 pr-3 font-semibold">Priority</th>
-                <th class="py-2 pr-3 font-semibold">Status</th>
-                <th class="py-2 font-semibold">Action</th>
-              </tr>
-            </thead>
+            <thead><tr class="text-left text-slate-500 border-b border-slate-200">
+              <th class="py-2 pr-3 font-semibold">Case ID</th><th class="py-2 pr-3 font-semibold">Date / time</th><th class="py-2 pr-3 font-semibold">Type</th><th class="py-2 pr-3 font-semibold">Barangay</th><th class="py-2 pr-3 font-semibold">Priority</th><th class="py-2 pr-3 font-semibold">Status</th><th class="py-2 font-semibold">Action</th>
+            </tr></thead>
             <tbody id="rec-body"></tbody>
           </table>
         </div>
         <p id="rec-empty" class="hidden text-sm text-slate-400 text-center py-6">No records match your filters.</p>
       </div>
-
       <div id="rec-detail" class="hidden bg-white rounded-2xl shadow p-5 mt-5"></div>
     </div>
 
@@ -240,11 +183,926 @@
               <textarea id="tri-desc" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="What happened? Who is involved? Any injuries, people trapped, smoke, or other hazards?"></textarea>
             </div>
             <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label for="tri-loc">Location / nearest landmark</label>
-                <input id="tri-loc" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. P. Guevarra St. near market" />
-              </div>
-              <div>
-                <label for="tri-brgy">Barangay</label>
-                <select id="tri-brgy" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                  <option value="">Select barangay…</
+              <div><label for="tri-loc">Location / nearest landmark</label><input id="tri-loc" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. P. Guevarra St. near market" /></div>
+              <div><label for="tri-brgy">Barangay</label><select id="tri-brgy" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label for="tri-caller">Caller name / contact</label><input id="tri-caller" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Name, mobile number" /></div>
+              <div><label for="tri-type">Category (manual override)</label><select id="tri-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"><option value="">— AI will suggest —</option><option>Medical</option><option>Fire</option><option>Traffic</option><option>General Accident</option></select></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="tri-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Run AI triage</button>
+              <button id="tri-clear" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-5">
+          <h3 class="font-bold text-lg mb-1">AI suggestion <span class="ai-badge">editable · human verification required</span></h3>
+          <p class="text-sm text-slate-500 mb-4">Review, edit, then confirm. Nothing is saved or dispatched automatically.</p>
+          <div id="tri-empty" class="text-sm text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">No suggestion yet. Fill in the incident and press “Run AI triage”.</div>
+          <div id="tri-result" class="hidden space-y-4">
+            <div id="tri-flags" class="space-y-2"></div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label for="tri-sug-type">Suggested category</label><select id="tri-sug-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"><option>Medical</option><option>Fire</option><option>Traffic</option><option>General Accident</option></select></div>
+              <div><label for="tri-sug-prio">Suggested priority</label><select id="tri-sug-prio" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+            </div>
+            <div><label for="tri-sug-cues">Detected hazard cues</label><textarea id="tri-sug-cues" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea></div>
+            <div><label for="tri-sug-res">Suggested resources</label><textarea id="tri-sug-res" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea></div>
+            <div><label for="tri-sug-notes">Suggested notes</label><textarea id="tri-sug-notes" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea></div>
+            <div class="flex flex-wrap gap-2">
+              <button id="tri-accept" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Verify &amp; save case</button>
+              <button id="tri-reject" class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Reject suggestion</button>
+            </div>
+            <p id="tri-status" class="text-sm font-semibold hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- MONTHLY REPORT ---------- -->
+    <div id="panel-report" class="tab-panel hidden">
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl shadow p-5">
+          <h3 class="font-bold text-lg mb-1">AI Monthly Narrative Report</h3>
+          <p class="text-sm text-slate-500 mb-4">The report aggregates case, medical, fire, and traffic records from the selected month. You can edit the draft before export.</p>
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label for="rep-month">Month</label><select id="rep-month" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select></div>
+              <div><label for="rep-year">Year</label><input id="rep-year" type="number" value="2025" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label for="rep-head">CEDOC Head / Preparer</label><input id="rep-head" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. Juan Dela Cruz" /></div>
+              <div><label for="rep-office">Office</label><input id="rep-office" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" value="San Juan City CEDOC" /></div>
+            </div>
+            <div><label for="rep-notes">Notes to include (optional)</label><textarea id="rep-notes" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. new response protocol, training completed"></textarea></div>
+            <div class="flex flex-wrap gap-2">
+              <button id="rep-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Generate narrative</button>
+              <button id="rep-clear" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="confirm-bar mt-4"><strong>Reminder:</strong> AI drafts must be reviewed against source records before submission. Only Administrators can finalize and export official reports.</div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg">Draft narrative <span class="ai-badge">editable draft</span></h3>
+            <button id="rep-print" class="hidden no-print bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold px-4 py-2 rounded-lg" type="button">Print / Save as PDF</button>
+          </div>
+          <div id="rep-empty" class="text-sm text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">No draft yet. Choose a month and press “Generate narrative”.</div>
+          <div id="rep-result" class="hidden space-y-4">
+            <div id="rep-stats" class="grid grid-cols-3 gap-2"></div>
+            <textarea id="rep-draft" rows="18" class="w-full border border-slate-300 rounded-lg px-3 py-2 leading-relaxed font-mono text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button id="rep-copy" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Copy draft</button>
+              <button id="rep-accept" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Verify &amp; finalize</button>
+            </div>
+            <p id="rep-status" class="text-sm font-semibold hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- HOTSPOT ---------- -->
+    <div id="panel-hotspot" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl shadow p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-bold text-lg mb-1">AI Spatial Hotspot &amp; Hazard Risk Advisor</h3>
+            <p class="text-sm text-slate-500">Risk scores are computed from historical and current incident records. Click a row for targeted advice.</p>
+          </div>
+          <button id="hot-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Recompute</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-slate-500 border-b border-slate-200">
+              <th class="py-2 pr-3 font-semibold">Barangay</th><th class="py-2 pr-3 font-semibold">Incidents</th><th class="py-2 pr-3 font-semibold">Critical</th><th class="py-2 pr-3 font-semibold">Risk score</th><th class="py-2 font-semibold">Action</th>
+            </tr></thead>
+            <tbody id="hot-body"></tbody>
+          </table>
+        </div>
+        <div id="hot-advice" class="hidden mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4">
+          <p class="text-sm font-semibold text-sky-800 mb-1" id="hot-advice-title"></p>
+          <p class="text-sm text-sky-900" id="hot-advice-text"></p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-5 mt-5">
+          <div><h4 class="font-bold mb-2">Peak incident hours</h4><div id="hot-hours" class="space-y-2"></div></div>
+          <div><h4 class="font-bold mb-2">Time-of-day risk patterns</h4><div id="hot-tod" class="space-y-2"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- AUDIT ---------- -->
+    <div id="panel-audit" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl shadow p-5">
+        <h3 class="font-bold text-lg mb-1">Audit log <span class="ai-badge">RA 10173 accountability</span></h3>
+        <p class="text-sm text-slate-500 mb-4">Every AI suggestion, acceptance, rejection, and report finalization is recorded in this session.</p>
+        <div id="audit-body" class="space-y-2 text-sm"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-6xl mx-auto px-4 py-8 text-center text-xs text-slate-500 no-print">
+  AI-Integrated CEDOC prototype · Simulated AI for demonstration · All suggestions require human verification · Aligned with RA 10173.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     CONSTANTS
+     ========================================================= */
+  const BARANGAYS = ["San Roque","Poblacion","Santa Cruz","San Jose","Bayanihan","Riverside","Hilltop","Market District","Greenfields","Mabini"];
+  const CATEGORIES = ["Medical","Fire","Traffic","General Accident"];
+  const STATUSES = ["Open","Dispatched","Resolved"];
+  const PRIORITIES = ["Low","Medium","High","Critical"];
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  /* Module access by role (ISO-style role-based access) */
+  const ROLE_MODULES = {
+    "Administrator":     ["overview","records","triage","report","hotspot","audit"],
+    "Call Taker":        ["overview","records","triage","audit"],
+    "Dispatcher":        ["overview","records","triage","hotspot","audit"],
+    "Medical Personnel": ["overview","records","audit"],
+    "Firefighter":       ["overview","records","audit"],
+    "Traffic Personnel": ["overview","records","audit"]
+  };
+  const TAB_LABEL = { overview:"📊 Overview", records:"🗂️ Case Records", triage:"🚨 AI Triage", report:"📄 Monthly Report", hotspot:"📍 Hotspots", audit:"📋 Audit Log" };
+
+  /* =========================================================
+     STATE
+     ========================================================= */
+  const state = {
+    user: null,
+    role: null,
+    tab: "overview",
+    aiOnline: true,
+    cases: [],
+    audit: [],
+    sessionReport: null
+  };
+
+  /* =========================================================
+     HELPERS
+     ========================================================= */
+  const $ = (id) => document.getElementById(id);
+  const rnd = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick = (a)=>a[rnd(0,a.length-1)];
+  const esc = (s)=>String(s??"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const pad = (n)=>String(n).padStart(2,"0");
+  const fmtDT = (iso)=>{const d=new Date(iso);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
+  const logAudit = (action, detail)=>{ state.audit.unshift({ts:new Date().toISOString(), user:state.user||"guest", role:state.role||"", action, detail}); if(state.audit.length>200) state.audit.pop(); };
+
+  /* =========================================================
+     SEED DATA — historical incidents for AI analytics
+     ========================================================= */
+  function seedCases() {
+    const samples = [
+      ["Fire","Poblacion","Smoke and flames reported from a two-storey residential building. Occupants trapped on second floor.","Critical"],
+      ["Medical","San Roque","Elderly male unconscious, difficulty breathing. Family requesting ambulance.","High"],
+      ["Traffic","Market District","Two vehicles collided at the intersection. One driver bleeding, traffic backed up.","High"],
+      ["General Accident","Riverside","Child fell from a low wall, possible fracture. Guardian requesting assistance.","Medium"],
+      ["Fire","Bayanihan","Kitchen fire, contained by neighbors. No injuries reported.","Medium"],
+      ["Medical","Santa Cruz","Pregnant woman in labor, needs immediate transport.","High"],
+      ["Traffic","Hilltop","Motorcycle skidded on wet road. Rider has minor abrasions.","Low"],
+      ["Fire","Greenfields","Electrical fire near breaker panel. Power already cut.","High"],
+      ["General Accident","Mabini","Fallen tree blocking a side street, no casualties.","Low"],
+      ["Medical","San Jose","Child with high fever and seizures.","High"],
+      ["Traffic","Poblacion","Three-vehicle pileup on the main avenue. Multiple injuries reported.","Critical"],
+      ["Fire","Market District","Market stall fire spreading to adjacent stalls.","Critical"],
+      ["Medical","Bayanihan","Construction worker fell from scaffolding, conscious but in pain.","High"],
+      ["General Accident","Riverside","Flooded underpass, water rising. Two cars stalled.","High"],
+      ["Traffic","San Roque","Pedestrian hit by a tricycle, conscious with leg injury.","Medium"]
+    ];
+    const now = new Date();
+    const list = [];
+    samples.forEach((s,i)=>{
+      const d = new Date(now.getTime() - rnd(0, 26)*86400000 - rnd(0,23)*3600000);
+      list.push({
+        id: "CEDOC-" + (1000 + i),
+        ts: d.toISOString(),
+        type: s[0],
+        barangay: s[1],
+        location: s[1] + " area",
+        description: s[2],
+        caller: "Anonymous",
+        priority: s[3],
+        status: pick(["Resolved","Resolved","Dispatched","Open"]),
+        cues: [],
+        aiSuggested: null,
+        verifiedBy: null,
+        narrative: null
+      });
+    });
+    return list;
+  }
+
+  /* =========================================================
+     AI TRIAGE ENGINE
+     ========================================================= */
+  function aiTriage(text, location, caller, barangay) {
+    const t = (text||"").toLowerCase();
+    const cues = [];
+
+    const cueMap = {
+      "smoke": /\bsmoke\b|\bflames?\b|\bburning\b/,
+      "fire": /\bfire\b|\bflames?\b|\bblaze\b/,
+      "entrapment": /\btrapped\b|\bentrap\w*\b|\bcollapsed\b|\bstuck\b/,
+      "multiple vehicles": /\bmultiple vehicles\b|\bthree[- ]vehicle\b|\btwo[- ]vehicle\b|\bpileup\b/,
+      "explosion": /\bexplosion\b|\bblast\b|\bexploded\b/,
+      "unconscious": /\bunconscious\b|\bnot breathing\b|\bpassed out\b/,
+      "bleeding": /\bbleed\w*\b|\bblood\b/,
+      "child": /\bchild\b|\bbaby\b|\binfant\b/,
+      "elderly": /\belderly\b|\bsenior\b|\baged\b/,
+      "flood": /\bflood\w*\b|\bwater rising\b|\bstalled\b/,
+      "fall": /\bfell\b|\bfall\b|\bslipped\b/,
+      "collision": /\bcollided\b|\bcollision\b|\bcrashed\b|\bhit by\b/,
+      "weapon": /\bgun\b|\bknife\b|\bshooting\b|\barmed\b/
+    };
+    Object.entries(cueMap).forEach(([k,re])=>{ if(re.test(t)) cues.push(k); });
+
+    /* Category heuristic */
+    let type = null;
+    if (/(fire|smoke|flame|burn|explosion)/.test(t)) type = "Fire";
+    else if (/(collision|collided|vehicle|motorcycle|tricycle|crash|pedestrian|hit by|traffic)/.test(t)) type = "Traffic";
+    else if (/(unconscious|bleed|breathing|seizure|pregnan|ambulance|injur|fracture|fever|pain)/.test(t)) type = "Medical";
+    else type = "General Accident";
+
+    /* Priority heuristic */
+    let score = 0;
+    if (cues.includes("entrapment")) score += 3;
+    if (cues.includes("unconscious")) score += 3;
+    if (cues.includes("explosion")) score += 3;
+    if (cues.includes("bleeding")) score += 2;
+    if (cues.includes("fire")) score += 2;
+    if (cues.includes("multiple vehicles")) score += 2;
+    if (cues.includes("child") || cues.includes("elderly")) score += 1;
+    if (cues.includes("flood")) score += 1;
+    if (/\bno injur\w*\b|\bcontained\b|\bminor\b|\bsafe\b/.test(t)) score -= 1;
+
+    let priority = "Medium";
+    if (score >= 5) priority = "Critical";
+    else if (score >= 3) priority = "High";
+    else if (score >= 1) priority = "Medium";
+    else priority = "Low";
+
+    /* Missing field flags */
+    const missing = [];
+    if (!text || text.trim().length < 12) missing.push("Description is very short — ask for specifics.");
+    if (!location || !location.trim()) missing.push("Location / nearest landmark is missing.");
+    if (!barangay) missing.push("Barangay is not selected.");
+    if (!caller || !caller.trim()) missing.push("Caller name / contact not recorded.");
+
+    /* Suggested resources by type & priority */
+    const resourcesByType = {
+      "Fire": ["2 fire trucks","1 ambulance","Barangay response team","Police for traffic control"],
+      "Medical": ["1 ambulance","2 EMTs","First-aid kit","Traffic marshals"],
+      "Traffic": ["1 ambulance","Police traffic unit","Tow / recovery service","Road safety marshals"],
+      "General Accident": ["Barangay response team","1 ambulance on standby","Assessment team"]
+    };
+    const resources = (resourcesByType[type]||resourcesByType["General Accident"]).slice();
+    if (priority === "Critical") resources.unshift("Multi-agency response lead");
+
+    const notes = [];
+    if (priority === "Critical") notes.push("High-risk indicators detected — consider immediate multi-agency response.");
+    notes.push("Confirm exact location and access route before dispatch.");
+    notes.push("Verify number of people involved and hazards on scene.");
+    notes.push("Human dispatcher remains the decision authority.");
+
+    return { type, priority, cues, missing, resources, notes };
+  }
+
+  /* =========================================================
+     NARRATIVE GENERATOR
+     ========================================================= */
+  function buildNarrative(month, year, preparedBy, office, notes) {
+    const inMonth = state.cases.filter(c => {
+      const d = new Date(c.ts);
+      return d.getMonth() === month && d.getFullYear() === year;
+    });
+    const total = inMonth.length;
+    const resolved = inMonth.filter(c=>c.status==="Resolved").length;
+    const open = total - resolved;
+    const critical = inMonth.filter(c=>c.priority==="Critical").length;
+
+    const byCat = {};
+    CATEGORIES.forEach(c=>byCat[c]=0);
+    inMonth.forEach(c=>{ byCat[c.type] = (byCat[c.type]||0)+1; });
+
+    const byBrgy = {};
+    inMonth.forEach(c=>{ byBrgy[c.barangay] = (byBrgy[c.barangay]||0)+1; });
+    const topBrgy = Object.entries(byBrgy).sort((a,b)=>b[1]-a[1]).slice(0,3);
+
+    const topCats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>0);
+    const rate = total ? Math.round((resolved/total)*100) : 0;
+
+    const notable = inMonth.filter(c=>c.priority==="Critical" || c.priority==="High").slice(0,4);
+
+    const L = [];
+    L.push("CENTRAL EMERGENCY AND DISASTER OPERATIONS CENTER (CEDOC)");
+    L.push((office||"San Juan City CEDOC").toUpperCase());
+    L.push("MONTHLY INCIDENT NARRATIVE REPORT");
+    L.push("Reporting Period: " + MONTHS[month] + " " + year);
+    L.push("Prepared by: " + (preparedBy||"CEDOC Staff"));
+    L.push("Generated on: " + new Date().toLocaleString());
+    L.push("");
+    L.push("1. OVERVIEW");
+    L.push("------------------------------------------------------------");
+    L.push("For the reporting period " + MONTHS[month] + " " + year + ", CEDOC recorded a total of " + total + " incident" + (total===1?"":"s") + ". Of these, " + resolved + " (" + rate + "%) have been resolved and " + open + " remain open or under active follow-up. " + critical + " incident" + (critical===1?" was":"s were") + " classified as critical priority and required immediate multi-agency coordination.");
+    L.push("");
+    L.push("2. CATEGORY BREAKDOWN");
+    L.push("------------------------------------------------------------");
+    if (topCats.length) {
+      topCats.forEach(([k,v])=>{
+        const pct = total ? Math.round((v/total)*100) : 0;
+        L.push("  - " + k + ": " + v + " (" + pct + "%)");
+      });
+      L.push("");
+      L.push("The most frequently recorded incident category was " + topCats[0][0] + ".");
+    } else {
+      L.push("  No incidents were recorded for this period.");
+    }
+    L.push("");
+    L.push("3. BARANGAY FREQUENCY");
+    L.push("------------------------------------------------------------");
+    if (topBrgy.length) {
+      topBrgy.forEach(([b,v])=>{
+        L.push("  - " + b + ": " + v + " incident" + (v===1?"":"s"));
+      });
+      L.push("");
+      L.push("The highest concentration of incidents was recorded in Barangay " + topBrgy[0][0] + ". Coordination with the barangay council is recommended for localized prevention and readiness activities.");
+    } else {
+      L.push("  No barangay-level incidents were recorded for this period.");
+    }
+    L.push("");
+    L.push("4. NOTABLE INCIDENTS");
+    L.push("------------------------------------------------------------");
+    if (notable.length) {
+      notable.forEach(c=>{
+        const d = new Date(c.ts);
+        L.push("  • [" + c.id + "] " + c.type + " — " + c.barangay + " (" + MONTHS[d.getMonth()] + " " + d.getDate() + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ") — Priority: " + c.priority);
+        L.push("      " + (c.description || "(no description)").slice(0,220));
+      });
+    } else {
+      L.push("  No high-priority incidents were recorded for this period.");
+    }
+    L.push("");
+    L.push("5. ASSESSMENT");
+    L.push("------------------------------------------------------------");
+    if (rate >= 90) L.push("Overall response performance was strong, with a high resolution rate. Continue current staffing and readiness levels.");
+    else if (rate >= 70) L.push("Overall response performance was satisfactory. Focus on follow-up and documentation completeness for open cases.");
+    else L.push("Resolution rate was below target. Review staffing, response times, and dispatch flow for the period.");
+    L.push("");
+    if (notes && notes.trim()) {
+      L.push("6. REMARKS / NOTES");
+      L.push("------------------------------------------------------------");
+      L.push(notes.trim());
+      L.push("");
+    }
+    L.push("------------------------------------------------------------");
+    L.push("This draft was generated by the AI Monthly Narrative Report module. All figures and descriptions must be reviewed against source records by authorized CEDOC personnel before official submission.");
+    L.push("");
+    L.push("Prepared by: " + (preparedBy||"____________________"));
+    L.push("Reviewed by: ____________________");
+    L.push("Approved by: ____________________");
+    return { text: L.join("\n"), stats: { total, resolved, open, critical, rate, topCats, topBrgy } };
+  }
+
+  /* =========================================================
+     HOTSPOT ENGINE
+     ========================================================= */
+  function computeHotspots() {
+    const map = {};
+    BARANGAYS.forEach(b=>map[b]={name:b,incidents:0,critical:0,hours:{}});
+    state.cases.forEach(c=>{
+      if(!map[c.barangay]) return;
+      map[c.barangay].incidents++;
+      if(c.priority==="Critical") map[c.barangay].critical++;
+      const h = new Date(c.ts).getHours();
+      map[c.barangay].hours[h] = (map[c.barangay].hours[h]||0)+1;
+    });
+    const arr = Object.values(map).map(b=>{
+      let risk = b.incidents*4 + b.critical*10;
+      risk = Math.min(100, risk);
+      return {...b, risk};
+    }).sort((a,b)=>b.risk-a.risk);
+
+    /* Hour histogram (peak hours) */
+    const hourMap = new Array(24).fill(0);
+    state.cases.forEach(c=>{ const h = new Date(c.ts).getHours(); hourMap[h]++; });
+    const peakHours = hourMap.map((v,h)=>({h,v})).sort((a,b)=>b.v-a.v).slice(0,5);
+
+    /* Time of day */
+    const tod = { Morning:0, Afternoon:0, Evening:0, Night:0 };
+    state.cases.forEach(c=>{
+      const h = new Date(c.ts).getHours();
+      if(h>=5&&h<12) tod.Morning++;
+      else if(h>=12&&h<17) tod.Afternoon++;
+      else if(h>=17&&h<21) tod.Evening++;
+      else tod.Night++;
+    });
+
+    return { arr, peakHours, tod, hourMap };
+  }
+
+  function hotspotAdvice(b){
+    if(b.risk>=70) return "HIGH RISK. Pre-position responders and equipment, increase patrol visibility, and coordinate a barangay briefing. Consider holding a standby team during peak incident hours.";
+    if(b.risk>=45) return "ELEVATED RISK. Review recent incident patterns, run a targeted safety check, and keep a standby unit nearby.";
+    if(b.risk>=20) return "MODERATE RISK. Maintain regular patrols and monitor incident trends weekly.";
+    return "LOW RISK. Continue routine monitoring and standard response readiness.";
+  }
+
+  function riskColor(score){
+    if(score>=70) return "#dc2626";
+    if(score>=45) return "#f59e0b";
+    if(score>=20) return "#eab308";
+    return "#22c55e";
+  }
+
+  /* =========================================================
+     VIEW ROUTING
+     ========================================================= */
+  const views = { home:$("view-home"), login:$("view-login"), dashboard:$("view-dashboard") };
+  function setView(name){
+    Object.keys(views).forEach(k=>views[k].classList.toggle("hidden", k!==name));
+    const loggedIn = !!state.user;
+    $("nav-home").classList.toggle("hidden", name==="home");
+    $("nav-dashboard").classList.toggle("hidden", !loggedIn || name==="dashboard");
+    $("nav-login").classList.toggle("hidden", loggedIn);
+    $("nav-logout").classList.toggle("hidden", !loggedIn);
+    $("role-badge").classList.toggle("hidden", !loggedIn);
+    if (loggedIn) { $("role-badge").textContent = state.role; $("dash-user").textContent = state.user + " (" + state.role + ")"; }
+    if (name==="login") $("login-error").classList.add("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* =========================================================
+     AUTH
+     ========================================================= */
+  $("login-form").addEventListener("submit", e=>{
+    e.preventDefault();
+    const user = $("login-user").value.trim();
+    const pass = $("login-pass").value;
+    const role = $("login-role").value;
+    const err = $("login-error");
+    if (!user) { err.textContent="Please enter a username."; err.classList.remove("hidden"); return; }
+    if (pass.length<4) { err.textContent="Password must be at least 4 characters."; err.classList.remove("hidden"); return; }
+    err.classList.add("hidden");
+    state.user = user; state.role = role;
+    logAudit("LOGIN", "Role: " + role);
+    $("login-pass").value = "";
+    buildTabBar();
+    renderAll();
+    setView("dashboard");
+  });
+
+  function logout(){
+    logAudit("LOGOUT", "");
+    state.user=null; state.role=null; state.sessionReport=null;
+    setView("home");
+  }
+
+  /* =========================================================
+     TABS (role-based)
+     ========================================================= */
+  function buildTabBar(){
+    const bar = $("tab-bar");
+    bar.innerHTML = "";
+    const allowed = ROLE_MODULES[state.role] || ["overview","records","audit"];
+    allowed.forEach(tab=>{
+      const b = document.createElement("button");
+      b.className = "tab-btn" + (tab===state.tab?" active":"");
+      b.type="button";
+      b.setAttribute("role","tab");
+      b.setAttribute("data-tab", tab);
+      b.setAttribute("aria-selected", tab===state.tab?"true":"false");
+      b.textContent = TAB_LABEL[tab];
+      b.addEventListener("click", ()=>{
+        state.tab = tab;
+        document.querySelectorAll(".tab-btn").forEach(x=>{
+          const on = x.getAttribute("data-tab")===tab;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-selected", on?"true":"false");
+        });
+        document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));
+        const panel = $("panel-"+tab); if(panel) panel.classList.remove("hidden");
+        if(tab==="overview") renderOverview();
+        if(tab==="records") renderRecords();
+        if(tab==="report") renderReportControls();
+        if(tab==="hotspot") renderHotspot();
+        if(tab==="audit") renderAudit();
+      });
+      bar.appendChild(b);
+    });
+  }
+
+  /* =========================================================
+     RENDER: OVERVIEW
+     ========================================================= */
+  function renderOverview(){
+    const total = state.cases.length;
+    const open = state.cases.filter(c=>c.status!=="Resolved").length;
+    const resolved = state.cases.filter(c=>c.status==="Resolved").length;
+    const critical = state.cases.filter(c=>c.priority==="Critical").length;
+    $("kpi-total").textContent = total;
+    $("kpi-open").textContent = open;
+    $("kpi-resolved").textContent = resolved;
+    $("kpi-critical").textContent = critical;
+
+    const byCat = {}; CATEGORIES.forEach(c=>byCat[c]=0);
+    state.cases.forEach(c=>byCat[c.type]=(byCat[c.type]||0)+1);
+    const maxCat = Math.max(1,...Object.values(byCat));
+    const catColors = { "Medical":"#059669","Fire":"#e11d48","Traffic":"#d97706","General Accident":"#7c3aed" };
+    $("ov-cats").innerHTML = Object.entries(byCat).map(([k,v])=>{
+      const pct = Math.round((v/maxCat)*100);
+      return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(k)}</span><span class="text-slate-500">${v}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${catColors[k]||'#64748b'}"></div></div></div>`;
+    }).join("");
+
+    const recent = state.cases.slice().sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,6);
+    $("ov-recent").innerHTML = recent.map(c=>{
+      const color = c.priority==="Critical"?"text-red-600":c.priority==="High"?"text-amber-600":c.priority==="Medium"?"text-sky-600":"text-slate-500";
+      return `<div class="flex items-center justify-between border border-slate-100 rounded-lg px-3 py-2 text-sm"><div class="min-w-0"><div class="font-semibold truncate">${esc(c.id)} · ${esc(c.type)}</div><div class="text-xs text-slate-500 truncate">${esc(c.barangay)} — ${esc(c.description).slice(0,60)}</div></div><span class="text-xs font-bold ${color} shrink-0 ml-2">${esc(c.priority)}</span></div>`;
+    }).join("");
+  }
+
+  /* =========================================================
+     RENDER: RECORDS
+     ========================================================= */
+  function fillRecordFilters(){
+    $("rec-filter-type").innerHTML = `<option value="">All types</option>` + CATEGORIES.map(c=>`<option>${c}</option>`).join("");
+    $("rec-filter-status").innerHTML = `<option value="">All statuses</option>` + STATUSES.map(s=>`<option>${s}</option>`).join("");
+  }
+
+  function getFilteredRecords(){
+    const q = $("rec-search").value.trim().toLowerCase();
+    const ft = $("rec-filter-type").value;
+    const fs = $("rec-filter-status").value;
+    return state.cases.filter(c=>{
+      if (ft && c.type!==ft) return false;
+      if (fs && c.status!==fs) return false;
+      if (q) {
+        const hay = [c.id,c.type,c.barangay,c.location,c.description,c.caller].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  }
+
+  function renderRecords(){
+    fillRecordFilters();
+    const rows = getFilteredRecords();
+    $("rec-empty").classList.toggle("hidden", rows.length>0);
+    $("rec-body").innerHTML = rows.map(c=>{
+      const priColor = c.priority==="Critical"?"bg-red-100 text-red-700":c.priority==="High"?"bg-amber-100 text-amber-700":c.priority==="Medium"?"bg-sky-100 text-sky-700":"bg-slate-100 text-slate-600";
+      const stColor = c.status==="Resolved"?"bg-emerald-100 text-emerald-700":c.status==="Dispatched"?"bg-sky-100 text-sky-700":"bg-amber-100 text-amber-700";
+      return `<tr class="border-b border-slate-100 hover:bg-slate-50">
+        <td class="py-2 pr-3 font-mono text-xs font-semibold">${esc(c.id)}</td>
+        <td class="py-2 pr-3 text-xs">${fmtDT(c.ts)}</td>
+        <td class="py-2 pr-3">${esc(c.type)}</td>
+        <td class="py-2 pr-3">${esc(c.barangay)}</td>
+        <td class="py-2 pr-3"><span class="pill ${priColor}">${esc(c.priority)}</span></td>
+        <td class="py-2 pr-3"><span class="pill ${stColor}">${esc(c.status)}</span></td>
+        <td class="py-2"><button class="text-sky-700 hover:text-sky-500 font-semibold text-xs" data-view="${esc(c.id)}">View</button></td>
+      </tr>`;
+    }).join("");
+    document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click", ()=>showRecordDetail(b.getAttribute("data-view"))));
+  }
+
+  function showRecordDetail(id){
+    const c = state.cases.find(x=>x.id===id); if(!c) return;
+    const box = $("rec-detail");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 class="font-bold text-lg">${esc(c.id)} — ${esc(c.type)}</h3>
+          <p class="text-xs text-slate-500">${fmtDT(c.ts)} · ${esc(c.barangay)}</p>
+        </div>
+        <button id="detail-close" class="text-slate-400 hover:text-slate-700 text-xl leading-none" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div><p class="text-xs font-semibold text-slate-500 uppercase">Location</p><p>${esc(c.location||"—")}</p></div>
+        <div><p class="text-xs font-semibold text-slate-500 uppercase">Caller</p><p>${esc(c.caller||"—")}</p></div>
+        <div><p class="text-xs font-semibold text-slate-500 uppercase">Priority</p><p>${esc(c.priority)}</p></div>
+        <div><p class="text-xs font-semibold text-slate-500 uppercase">Status</p><p>${esc(c.status)}</p></div>
+        <div class="sm:col-span-2"><p class="text-xs font-semibold text-slate-500 uppercase">Description</p><p>${esc(c.description||"—")}</p></div>
+        ${c.cues && c.cues.length ? `<div class="sm:col-span-2"><p class="text-xs font-semibold text-slate-500 uppercase">AI hazard cues</p><p class="text-xs">${c.cues.map(x=>`<span class="pill bg-sky-100 text-sky-700 mr-1">${esc(x)}</span>`).join("")}</p></div>` : ""}
+        ${c.aiSuggested ? `<div class="sm:col-span-2"><p class="text-xs font-semibold text-slate-500 uppercase">AI suggestion</p><p class="text-xs text-slate-600">${esc(c.aiSuggested)}</p></div>` : ""}
+        ${c.verifiedBy ? `<div class="sm:col-span-2"><p class="text-xs font-semibold text-slate-500 uppercase">Verified by</p><p class="text-xs">${esc(c.verifiedBy)}</p></div>` : ""}
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button id="detail-dispatch" class="bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold px-4 py-2 rounded-lg" type="button">Mark Dispatched</button>
+        <button id="detail-resolve" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-lg" type="button">Mark Resolved</button>
+      </div>
+    `;
+    $("detail-close").addEventListener("click", ()=>{ box.classList.add("hidden"); });
+    $("detail-dispatch").addEventListener("click", ()=>{
+      c.status = "Dispatched"; logAudit("CASE STATUS", c.id+" → Dispatched"); renderAll(); showRecordDetail(id);
+    });
+    $("detail-resolve").addEventListener("click", ()=>{
+      c.status = "Resolved"; logAudit("CASE STATUS", c.id+" → Resolved"); renderAll(); showRecordDetail(id);
+    });
+  }
+
+  /* =========================================================
+     RENDER: TRIAGE
+     ========================================================= */
+  function setupTriageForm(){
+    $("tri-brgy").innerHTML = `<option value="">Select barangay…</option>` + BARANGAYS.map(b=>`<option>${b}</option>`).join("");
+  }
+
+  $("tri-run").addEventListener("click", ()=>{
+    if (!state.aiOnline) { alert("AI is offline. Manual categorization is still available."); return; }
+    const desc = $("tri-desc").value.trim();
+    const loc = $("tri-loc").value.trim();
+    const caller = $("tri-caller").value.trim();
+    const brgy = $("tri-brgy").value;
+    const manual = $("tri-type").value;
+
+    const result = aiTriage(desc, loc, caller, brgy);
+    if (manual) result.type = manual;
+
+    $("tri-sug-type").value = result.type;
+    $("tri-sug-prio").value = result.priority;
+    $("tri-sug-cues").value = result.cues.length ? result.cues.join(", ") : "— none detected —";
+    $("tri-sug-res").value = result.resources.join("\n");
+    $("tri-sug-notes").value = result.notes.join("\n");
+
+    const flags = [];
+    if (result.missing.length) {
+      flags.push(`<div class="confirm-bar"><strong>Missing details:</strong><ul class="list-disc ml-4 mt-1">${result.missing.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`);
+    }
+    if (result.cues.length) {
+      flags.push(`<div class="bg-sky-50 border border-sky-200 text-sky-900 rounded-xl px-3 py-2 text-xs"><strong>Detected hazard cues:</strong> ${result.cues.map(c=>`<span class="pill bg-sky-100 text-sky-700 mr-1">${esc(c)}</span>`).join("")}</div>`);
+    }
+    flags.push(`<div class="text-xs text-slate-500">AI confidence is probabilistic. Please verify against the caller's report before saving.</div>`);
+    $("tri-flags").innerHTML = flags.join("");
+
+    $("tri-empty").classList.add("hidden");
+    $("tri-result").classList.remove("hidden");
+    $("tri-status").classList.add("hidden");
+    logAudit("AI TRIAGE", `Suggested ${result.type} / ${result.priority}; cues=[${result.cues.join(",")}]; missing=${result.missing.length}`);
+  });
+
+  $("tri-clear").addEventListener("click", ()=>{
+    $("tri-desc").value=""; $("tri-loc").value=""; $("tri-caller").value=""; $("tri-brgy").value=""; $("tri-type").value="";
+    $("tri-empty").classList.remove("hidden");
+    $("tri-result").classList.add("hidden");
+    $("tri-status").classList.add("hidden");
+  });
+
+  $("tri-accept").addEventListener("click", ()=>{
+    const desc = $("tri-desc").value.trim();
+    const loc = $("tri-loc").value.trim();
+    const caller = $("tri-caller").value.trim();
+    const brgy = $("tri-brgy").value;
+    const type = $("tri-sug-type").value;
+    const prio = $("tri-sug-prio").value;
+    const cues = $("tri-sug-cues").value.split(",").map(x=>x.trim()).filter(x=>x && x!=="— none detected —");
+    if (!desc) { alert("Description is required before saving."); return; }
+    if (!brgy) { alert("Barangay is required before saving."); return; }
+
+    const newCase = {
+      id: "CEDOC-" + (2000 + state.cases.length),
+      ts: new Date().toISOString(),
+      type, barangay: brgy, location: loc || brgy, description: desc,
+      caller: caller || "Anonymous",
+      priority: prio, status: "Open",
+      cues,
+      aiSuggested: `AI suggested ${type} / ${prio}. Missing fields flagged: ${cues.length? "n/a":"see triage log"}.`,
+      verifiedBy: state.user + " (" + state.role + ")",
+      narrative: null
+    };
+    state.cases.push(newCase);
+    logAudit("CASE SAVED", `${newCase.id} — ${type} / ${prio} / ${brgy} (verified by ${state.user})`);
+    const s = $("tri-status");
+    s.textContent = "✓ Case " + newCase.id + " saved after human verification. Dispatch remains under dispatcher authority.";
+    s.classList.remove("hidden","text-red-600"); s.classList.add("text-emerald-600");
+    renderAll();
+  });
+
+  $("tri-reject").addEventListener("click", ()=>{
+    logAudit("AI TRIAGE REJECTED", "Suggestion rejected by " + state.user);
+    $("tri-result").classList.add("hidden");
+    $("tri-empty").classList.remove("hidden");
+  });
+
+  /* =========================================================
+     RENDER: MONTHLY REPORT
+     ========================================================= */
+  function renderReportControls(){
+    const mSel = $("rep-month");
+    if (mSel.options.length===0) {
+      mSel.innerHTML = MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+      const now = new Date();
+      mSel.value = now.getMonth();
+      $("rep-year").value = now.getFullYear();
+    }
+  }
+
+  $("rep-run").addEventListener("click", ()=>{
+    if (!state.aiOnline) { alert("AI is offline. Manual report drafting is still available."); return; }
+    const m = parseInt($("rep-month").value,10);
+    const y = parseInt($("rep-year").value,10)||new Date().getFullYear();
+    const prep = $("rep-head").value.trim();
+    const off = $("rep-office").value.trim();
+    const notes = $("rep-notes").value.trim();
+    const r = buildNarrative(m, y, prep, off, notes);
+
+    $("rep-empty").classList.add("hidden");
+    $("rep-result").classList.remove("hidden");
+    $("rep-draft").value = r.text;
+    $("rep-status").classList.add("hidden");
+    $("rep-print").classList.remove("hidden");
+    state.sessionReport = { ...r, month:m, year:y };
+
+    $("rep-stats").innerHTML = `
+      <div class="bg-slate-50 rounded-lg p-2 text-center"><p class="text-[10px] font-bold uppercase text-slate-500">Total</p><p class="text-lg font-bold">${r.stats.total}</p></div>
+      <div class="bg-emerald-50 rounded-lg p-2 text-center"><p class="text-[10px] font-bold uppercase text-emerald-600">Resolved</p><p class="text-lg font-bold text-emerald-700">${r.stats.resolved}</p></div>
+      <div class="bg-red-50 rounded-lg p-2 text-center"><p class="text-[10px] font-bold uppercase text-red-600">Critical</p><p class="text-lg font-bold text-red-700">${r.stats.critical}</p></div>
+    `;
+    logAudit("AI REPORT GENERATED", `${MONTHS[m]} ${y}: total=${r.stats.total}, resolved=${r.stats.resolved}, critical=${r.stats.critical}`);
+  });
+
+  $("rep-clear").addEventListener("click", ()=>{
+    $("rep-notes").value="";
+    $("rep-empty").classList.remove("hidden");
+    $("rep-result").classList.add("hidden");
+    $("rep-status").classList.add("hidden");
+    $("rep-print").classList.add("hidden");
+  });
+
+  $("rep-copy").addEventListener("click", ()=>{
+    const ta = $("rep-draft");
+    ta.select();
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value); ok = true; }
+      else ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    const s = $("rep-status");
+    s.textContent = ok ? "Draft copied to clipboard." : "Copy not available — please select and copy manually.";
+    s.classList.remove("hidden","text-emerald-600","text-red-600");
+    s.classList.add(ok?"text-emerald-600":"text-red-600");
+    logAudit("REPORT COPY", ok?"copied":"failed");
+  });
+
+  $("rep-accept").addEventListener("click", ()=>{
+    if (state.role!=="Administrator") { alert("Only Administrators can finalize official monthly reports."); return; }
+    const s = $("rep-status");
+    s.textContent = "✓ Monthly narrative verified and finalized by " + state.user + " on " + new Date().toLocaleString() + " (demo only).";
+    s.classList.remove("hidden","text-red-600"); s.classList.add("text-emerald-600");
+    logAudit("REPORT FINALIZED", `${state.sessionReport ? MONTHS[state.sessionReport.month]+" "+state.sessionReport.year : "draft"} by ${state.user}`);
+  });
+
+  $("rep-print").addEventListener("click", ()=>{
+    if (state.role!=="Administrator" && state.role!=="Dispatcher") { alert("Only Administrators and Dispatchers can export reports."); return; }
+    const w = window.open("", "_blank");
+    w.document.write("<pre style='font-family:monospace;white-space:pre-wrap;font-size:12px;padding:24px'>" + esc($("rep-draft").value) + "</pre>");
+    w.document.close();
+    w.focus();
+    w.print();
+  });
+
+  /* =========================================================
+     RENDER: HOTSPOT
+     ========================================================= */
+  function renderHotspot(){
+    const { arr, peakHours, tod, hourMap } = computeHotspots();
+    $("hot-body").innerHTML = arr.map(b=>{
+      return `<tr class="border-b border-slate-100 hover:bg-slate-50 cursor-pointer" data-brgy="${esc(b.name)}">
+        <td class="py-2 pr-3 font-semibold">${esc(b.name)}</td>
+        <td class="py-2 pr-3">${b.incidents}</td>
+        <td class="py-2 pr-3">${b.critical}</td>
+        <td class="py-2 pr-3"><div class="flex items-center gap-2"><div class="bar-track w-28"><div class="bar-fill" style="width:${b.risk}%;background:${riskColor(b.risk)}"></div></div><span class="text-xs font-bold">${b.risk}</span></div></td>
+        <td class="py-2"><button class="text-sky-700 hover:text-sky-500 font-semibold text-xs" data-adv="${esc(b.name)}">View advice</button></td>
+      </tr>`;
+    }).join("");
+
+    function showAdvice(name){
+      const b = arr.find(x=>x.name===name); if(!b) return;
+      $("hot-advice-title").textContent = `${b.name} — risk ${b.risk}/100 · ${b.incidents} incident(s), ${b.critical} critical`;
+      $("hot-advice-text").textContent = hotspotAdvice(b);
+      $("hot-advice").classList.remove("hidden");
+    }
+    document.querySelectorAll("[data-adv]").forEach(b=>{
+      b.addEventListener("click", e=>{ e.stopPropagation(); showAdvice(b.getAttribute("data-adv")); });
+    });
+    document.querySelectorAll("#hot-body tr").forEach(tr=>{
+      tr.addEventListener("click", ()=>showAdvice(tr.getAttribute("data-brgy")));
+    });
+
+    const maxH = Math.max(1,...hourMap);
+    $("hot-hours").innerHTML = peakHours.map(p=>{
+      const pct = Math.round((p.v/maxH)*100);
+      return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${pad(p.h)}:00 – ${pad(p.h)}:59</span><span class="text-slate-500">${p.v} incident(s)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:#0ea5e9"></div></div></div>`;
+    }).join("");
+
+    const maxT = Math.max(1,...Object.values(tod));
+    const todColors = { Morning:"#f59e0b", Afternoon:"#0284c7", Evening:"#7c3aed", Night:"#334155" };
+    $("hot-tod").innerHTML = Object.entries(tod).map(([k,v])=>{
+      const pct = Math.round((v/maxT)*100);
+      return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${k}</span><span class="text-slate-500">${v}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${todColors[k]}"></div></div></div>`;
+    }).join("");
+  }
+
+  $("hot-run").addEventListener("click", ()=>{
+    if (!state.aiOnline) { alert("AI is offline. Historical hotspot view still available."); return; }
+    renderHotspot();
+    logAudit("HOTSPOT COMPUTED", "Recomputed risk scores");
+  });
+
+  /* =========================================================
+     RENDER: AUDIT
+     ========================================================= */
+  function renderAudit(){
+    const box = $("audit-body");
+    if (!state.audit.length) { box.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">No audit entries yet.</p>`; return; }
+    box.innerHTML = state.audit.map(a=>`
+      <div class="flex items-start gap-2 border border-slate-100 rounded-lg px-3 py-2">
+        <span class="text-[10px] font-mono text-slate-400 shrink-0 mt-0.5">${esc(a.ts.slice(11,19))}</span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-700">${esc(a.action)} <span class="text-slate-400 font-normal">· ${esc(a.user)} (${esc(a.role)})</span></p>
+          <p class="text-xs text-slate-500">${esc(a.detail)}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* =========================================================
+     AI ONLINE / OFFLINE FALLBACK
+     ========================================================= */
+  $("ai-toggle").addEventListener("click", ()=>{
+    state.aiOnline = !state.aiOnline;
+    const pill = $("ai-pill");
+    const btn = $("ai-toggle");
+    if (state.aiOnline) {
+      pill.textContent = "AI online";
+      pill.className = "pill bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+      btn.textContent = "AI: Online";
+    } else {
+      pill.textContent = "AI offline";
+      pill.className = "pill bg-amber-500/20 text-amber-300 border border-amber-400/40";
+      btn.textContent = "AI: Offline (manual mode)";
+    }
+    logAudit("AI TOGGLE", state.aiOnline?"online":"offline (manual fallback)");
+  });
+
+  /* =========================================================
+     EXPORT CSV
+     ========================================================= */
+  $("rec-export").addEventListener("click", ()=>{
+    const rows = getFilteredRecords();
+    const header = ["Case ID","Date","Type","Barangay","Location","Caller","Priority","Status","Description"];
+    const csv = [header.join(",")].concat(rows.map(c=>[
+      c.id, fmtDT(c.ts), c.type, c.barangay, c.location, c.caller, c.priority, c.status, (c.description||"").replace(/\n/g," ")
+    ].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","))).join("\n");
+    const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "cedoc-cases-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    logAudit("CSV EXPORT", rows.length + " rows");
+  });
+
+  /* =========================================================
+     RENDER ALL + INIT
+     ========================================================= */
+  function renderAll(){
+    if (state.tab==="overview") renderOverview();
+    if (state.tab==="records") renderRecords();
+    if (state.tab==="report") renderReportControls();
+    if (state.tab==="hotspot") renderHotspot();
+    if (state.tab==="audit") renderAudit();
+    renderOverview(); // always refresh KPIs
+  }
+
+  function init(){
+    state.cases = seedCases();
+    setupTriageForm();
+    fillRecordFilters();
+    $("rec-search").addEventListener("input", renderRecords);
+    $("rec-filter-type").addEventListener("change", renderRecords);
+    $("rec-filter-status").addEventListener("change", renderRecords);
+
+    $("nav-home").addEventListener("click", ()=> setView(state.user ? "dashboard" : "home"));
+    $("nav-dashboard").addEventListener("click", ()=> setView("dashboard"));
+    $("nav-login").addEventListener("click", ()=> setView("login"));
+    $("nav-logout").addEventListener("click", logout);
+    $("home-cta").addEventListener("click", ()=> setView(state.user ? "dashboard" : "login"));
+    $("home-tour").addEventListener("click", ()=>{
+      const f = $("features"); if (f) f.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    setView("home");
+    renderOverview();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
