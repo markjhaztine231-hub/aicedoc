@@ -3,50 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEDOC AI</title>
+<title>AI-Integrated CEDOC — Intelligent Accident Recording, Reporting & Decision Support</title>
 <script src="https://cdn.tailwindcss.com/3.4.5"></script>
 <style>
-  .tab-btn {
-    padding: 0.75rem 1rem;
-    border-radius: 0.75rem;
-    font-weight: 600;
-    font-size: 0.875rem;
-    background: #e2e8f0;
-    color: #334155;
-    transition: all 0.15s;
-  }
-  .tab-btn:hover { background: #cbd5e1; }
-  .tab-btn.active { background: #0284c7; color: #fff; }
-  .tab-btn:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }
-  select, input, textarea { font-size: 1rem; }
-  .bar-track { height: 0.75rem; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s; }
-  .nav-btn {
-    padding: 0.5rem 0.875rem;
-    border-radius: 0.625rem;
-    font-weight: 600;
-    font-size: 0.875rem;
-    background: rgba(255, 255, 255, 0.1);
-    color: #e2e8f0;
-    transition: background 0.15s, color 0.15s;
-  }
-  .nav-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
-  .nav-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+  .tab-btn{padding:.75rem 1rem;border-radius:.75rem;font-weight:600;font-size:.875rem;background:#e2e8f0;color:#334155;transition:all .15s;white-space:nowrap}
+  .tab-btn:hover{background:#cbd5e1}
+  .tab-btn.active{background:#0284c7;color:#fff}
+  .tab-btn:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px}
+  select,input,textarea{font-size:1rem}
+  .bar-track{height:.75rem;background:#e2e8f0;border-radius:9999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:9999px;transition:width .4s}
+  .nav-btn{padding:.5rem .875rem;border-radius:.625rem;font-weight:600;font-size:.875rem;background:rgba(255,255,255,.1);color:#e2e8f0;transition:background .15s,color .15s}
+  .nav-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+  .nav-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+  label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.25rem;color:#334155}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
-<header class="bg-slate-900 text-white shadow-lg">
-  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center gap-3">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="w-10 h-10" aria-hidden="true">
+
+<header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="w-10 h-10 shrink-0" aria-hidden="true">
       <rect width="64" height="64" rx="14" fill="#0f172a"/>
       <path d="M32 12 L50 24 V40 L32 52 L14 40 V24 Z" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
       <circle cx="32" cy="32" r="7" fill="#38bdf8"/>
       <path d="M32 20 v6 M32 38 v6 M20 32 h6 M38 32 h6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
-    <div class="flex-1">
-      <h1 class="text-xl sm:text-2xl font-bold leading-tight">CEDOC AI Prototype</h1>
-      <p class="text-xs sm:text-sm text-slate-300">Simulated AI features · human-in-the-loop</p>
+    <div class="flex-1 min-w-[160px]">
+      <h1 class="text-lg sm:text-xl font-bold leading-tight">AI-Integrated CEDOC</h1>
+      <p class="text-[11px] sm:text-xs text-slate-300">Intelligent Accident Recording, Reporting &amp; Decision-Support</p>
     </div>
+    <span id="ai-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">AI online</span>
+    <span id="role-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40"></span>
     <nav id="top-nav" class="flex items-center gap-2">
       <button id="nav-home" class="nav-btn" type="button">Home</button>
       <button id="nav-dashboard" class="nav-btn hidden" type="button">Dashboard</button>
@@ -58,882 +46,205 @@
 
 <main class="max-w-6xl mx-auto px-4 py-6">
 
-  <!-- HOME -->
+  <!-- ================= HOME ================= -->
   <section id="view-home" class="view">
     <div class="bg-gradient-to-br from-slate-900 to-sky-800 text-white rounded-3xl p-8 sm:p-12 mb-8">
-      <p class="text-sky-300 text-sm font-semibold mb-2 uppercase tracking-wide">Emergency Command Center</p>
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4 max-w-2xl">Faster incident triage, clearer reports, smarter hotspots.</h2>
-      <p class="text-slate-200 max-w-2xl mb-6">CEDOC AI helps responders make informed decisions with simulated AI suggestions. Every suggestion is reviewed by a human before it is accepted.</p>
+      <p class="text-sky-300 text-sm font-semibold mb-2 uppercase tracking-wide">Central Emergency and Disaster Operations Center</p>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4 max-w-3xl">Faster incident triage, clearer reports, smarter hotspots — with humans in control.</h2>
+      <p class="text-slate-200 max-w-2xl mb-6">A lightweight, decision-support extension of CEDOC's Accident Recording and Reporting System. AI outputs are suggestions and drafts only; authorized personnel retain final authority over categorization, dispatch, and official reporting.</p>
       <div class="flex flex-wrap gap-3">
         <button id="home-cta" class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-6 py-3 rounded-xl transition" type="button">Get started — Log in</button>
         <button id="home-tour" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl transition" type="button">Explore features</button>
       </div>
     </div>
 
-    <div id="features" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div id="features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white rounded-2xl shadow p-5">
+        <div class="text-2xl mb-2">🗂️</div>
+        <h3 class="font-semibold mb-1">Centralized Case Management</h3>
+        <p class="text-sm text-slate-600">One secure, role-based repository for accident, medical, fire, and traffic records — replacing fragmented spreadsheets.</p>
+      </div>
       <div class="bg-white rounded-2xl shadow p-5">
         <div class="text-2xl mb-2">🚨</div>
-        <h3 class="font-semibold mb-1">Incident Triage</h3>
-        <p class="text-sm text-slate-600">Enter an incident and get a suggested priority, resources, and notes.</p>
+        <h3 class="font-semibold mb-1">AI Triage &amp; Smart Categorization</h3>
+        <p class="text-sm text-slate-600">Suggests a case category, flags missing required details, and highlights urgent multi-hazard cues during encoding.</p>
       </div>
       <div class="bg-white rounded-2xl shadow p-5">
         <div class="text-2xl mb-2">📄</div>
-        <h3 class="font-semibold mb-1">Monthly Reports</h3>
-        <p class="text-sm text-slate-600">Generate narrative summaries with editable stats and categories.</p>
+        <h3 class="font-semibold mb-1">AI Monthly Narrative Report</h3>
+        <p class="text-sm text-slate-600">Aggregates monthly totals, category breakdowns, barangay frequencies, and notable incidents into an editable draft.</p>
       </div>
       <div class="bg-white rounded-2xl shadow p-5">
         <div class="text-2xl mb-2">📍</div>
-        <h3 class="font-semibold mb-1">Hotspot Advisor</h3>
-        <p class="text-sm text-slate-600">See barangay-level risk scores and targeted recommendations.</p>
+        <h3 class="font-semibold mb-1">Spatial Hotspot &amp; Hazard Risk Advisor</h3>
+        <p class="text-sm text-slate-600">Surfaces recurring accident-prone barangays, peak incident hours, and emerging hazard clusters.</p>
       </div>
       <div class="bg-white rounded-2xl shadow p-5">
         <div class="text-2xl mb-2">✅</div>
-        <h3 class="font-semibold mb-1">Human-in-the-loop</h3>
-        <p class="text-sm text-slate-600">Every AI output is editable and requires explicit review before use.</p>
+        <h3 class="font-semibold mb-1">Human-in-the-Loop</h3>
+        <p class="text-sm text-slate-600">Every AI output is editable and requires explicit verification before it can be saved, dispatched, or reported.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-5">
+        <div class="text-2xl mb-2">🛡️</div>
+        <h3 class="font-semibold mb-1">RA 10173 Privacy &amp; Audit</h3>
+        <p class="text-sm text-slate-600">Role-based access, session audit logging, and data-minimization practices aligned with the Data Privacy Act of 2012.</p>
       </div>
     </div>
 
+    <div class="grid sm:grid-cols-4 gap-3 mb-8">
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Human Control</p><p class="text-xs text-slate-500 mt-1">AI suggests, staff decide</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Local Resilience</p><p class="text-xs text-slate-500 mt-1">Works offline on CEDOC LAN</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Data Privacy</p><p class="text-xs text-slate-500 mt-1">Necessary data only</p></div>
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center"><p class="text-xs font-bold uppercase tracking-wide text-sky-700">Affordability</p><p class="text-xs text-slate-500 mt-1">Fits existing Windows PCs</p></div>
+    </div>
+
     <div class="bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-3 text-sm">
-      Demo only: AI suggestions are simulated. Nothing is saved to a database and no data leaves your browser.
+      <strong>Prototype notice:</strong> AI suggestions are simulated in-browser. No data leaves your device and nothing is written to a production database. In deployment, core recording, search, and manual reporting continue to operate on CEDOC's LAN and MySQL server even if AI or internet services are unavailable.
     </div>
   </section>
 
-  <!-- LOGIN -->
+  <!-- ================= LOGIN ================= -->
   <section id="view-login" class="view hidden">
     <div class="max-w-md mx-auto">
       <div class="bg-white rounded-2xl shadow p-6 sm:p-8">
         <h2 class="text-2xl font-bold mb-1">Log in</h2>
-        <p class="text-sm text-slate-500 mb-6">Demo account — any username and password (4+        characters) will work.</p>
+        <p class="text-sm text-slate-500 mb-6">Demo accounts — any username and password (4+ characters) work. Your selected role determines which modules are available.</p>
         <form id="login-form" class="space-y-4" novalidate>
           <div>
-            <label for="login-user" class="block text-sm font-semibold mb-1">Username</label>
+            <label for="login-role">Role</label>
+            <select id="login-role" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option>Administrator</option>
+              <option>Call Taker</option>
+              <option>Dispatcher</option>
+              <option>Medical Personnel</option>
+              <option>Firefighter</option>
+              <option>Traffic Personnel</option>
+            </select>
+          </div>
+          <div>
+            <label for="login-user">Username</label>
             <input id="login-user" type="text" autocomplete="username" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. responder01" />
           </div>
           <div>
-            <label for="login-pass" class="block text-sm font-semibold mb-1">Password</label>
+            <label for="login-pass">Password</label>
             <input id="login-pass" type="password" autocomplete="current-password" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="••••" />
           </div>
           <p id="login-error" class="text-sm text-red-600 hidden" role="alert"></p>
           <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition">Log in</button>
         </form>
+        <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">
+          <strong class="text-slate-700">RA 10173 notice:</strong> CEDOC processes sensitive personal, medical, and incident information. Access is restricted to authorized personnel, and all AI outputs are labeled as suggestions requiring human verification.
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- DASHBOARD -->
+  <!-- ================= DASHBOARD ================= -->
   <section id="view-dashboard" class="view hidden">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <div>
         <h2 class="text-2xl font-bold">Dashboard</h2>
-        <p class="text-sm text-slate-500">Welcome back, <span id="user-name" class="font-semibold text-slate-700">responder</span>.</p>
+        <p class="text-sm text-slate-500">Signed in as <span id="dash-user" class="font-semibold text-slate-700"></span></p>
       </div>
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="AI features">
-        <button class="tab-btn active" data-tab="triage" role="tab" aria-selected="true" type="button">🚨 Triage</button>
-        <button class="tab-btn" data-tab="report" role="tab" aria-selected="false" type="button">📄 Report</button>
-        <button class="tab-btn" data-tab="hotspot" role="tab" aria-selected="false" type="button">📍 Hotspots</button>
-      </div>
+      <button id="ai-toggle" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition" type="button">AI: Online</button>
     </div>
 
-    <!-- TRIAGE -->
-    <div id="tab-triage" class="tab-panel">
+    <div id="tab-bar" role="tablist" aria-label="CEDOC modules" class="flex flex-wrap gap-2 mb-5"></div>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <div id="panel-overview" class="tab-panel">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+        <div class="bg-white rounded-2xl shadow p-5">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Total cases</p>
+          <p id="kpi-total" class="text-3xl font-bold text-slate-800">0</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-5">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Open / dispatched</p>
+          <p id="kpi-open" class="text-3xl font-bold text-amber-600">0</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-5">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Resolved</p>
+          <p id="kpi-resolved" class="text-3xl font-bold text-emerald-600">0</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-5">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Critical</p>
+          <p id="kpi-critical" class="text-3xl font-bold text-red-600">0</p>
+        </div>
+      </div>
+
       <div class="grid lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold text-lg mb-1">Incident triage</h3>
-          <p class="text-sm text-slate-500 mb-4">Describe the incident. The simulator suggests a priority, resources, and notes.</p>
-          <div class="space-y-4">
-            <div>
-              <label for="triage-type" class="block text-sm font-semibold mb-1">Incident type</label>
-              <select id="triage-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                <option value="fire">Fire</option>
-                <option value="flood">Flood</option>
-                <option value="medical">Medical</option>
-                <option value="accident">Vehicular accident</option>
-                <option value="crime">Crime / Security</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div>
-              <label for="triage-location" class="block text-sm font-semibold mb-1">Location</label>
-              <input id="triage-location" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. Barangay San Roque, near the plaza" />
-            </div>
-            <div>
-              <label for="triage-desc" class="block text-sm font-semibold mb-1">Description</label>
-              <textarea id="triage-desc" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="What happened? Any injuries, people trapped, hazards?"></textarea>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="triage-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Suggest triage</button>
-              <button id="triage-clear" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Clear</button>
-            </div>
-          </div>
+          <h3 class="font-bold mb-3">Cases by category</h3>
+          <div id="ov-cats" class="space-y-3"></div>
         </div>
-
         <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold text-lg mb-1">AI suggestion <span class="text-xs font-normal text-slate-400">(editable)</span></h3>
-          <p class="text-sm text-slate-500 mb-4">Review, edit, then accept. Nothing is dispatched automatically.</p>
-          <div id="triage-empty" class="text-sm text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
-            No suggestion yet. Fill in the incident and press “Suggest triage”.
-          </div>
-          <div id="triage-result" class="hidden space-y-4">
-            <div>
-              <label for="triage-priority" class="block text-sm font-semibold mb-1">Suggested priority</label>
-              <select id="triage-priority" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-                <option value="Critical">Critical</option>
-              </select>
-            </div>
-            <div>
-              <label for="triage-resources" class="block text-sm font-semibold mb-1">Suggested resources</label>
-              <textarea id="triage-resources" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-            </div>
-            <div>
-              <label for="triage-notes" class="block text-sm font-semibold mb-1">Suggested notes</label>
-              <textarea id="triage-notes" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="triage-accept" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Accept suggestion</button>
-              <button id="triage-reject" class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Reject</button>
-            </div>
-            <p id="triage-status" class="text-sm font-semibold hidden"></p>
-          </div>
+          <h3 class="font-bold mb-3">Recent incidents</h3>
+          <div id="ov-recent" class="space-y-2"></div>
         </div>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-3 text-sm mt-5">
+        AI outputs are suggestions only. Final categorization, responder dispatch, and official monthly reporting remain under the authority of trained CEDOC personnel.
       </div>
     </div>
 
-    <!-- REPORT -->
-    <div id="tab-report" class="tab-panel hidden">
-      <div class="grid lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold text-lg mb-1">Monthly report builder</h3>
-          <p class="text-sm text-slate-500 mb-4">Enter the month and stats. The simulator drafts a narrative summary.</p>
-          <div class="space-y-4">
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="report-month" class="block text-sm font-semibold mb-1">Month</label>
-                <select id="report-month" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                  <option>January</option><option>February</option><option>March</option>
-                  <option>April</option><option>May</option><option>June</option>
-                  <option>July</option><option>August</option><option>September</option>
-                  <option>October</option><option>November</option><option>December</option>
-                </select>
-              </div>
-              <div>
-                <label for="report-year" class="block text-sm font-semibold mb-1">Year</label>
-                <input id="report-year" type="number" min="2000" max="2100" value="2025" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="report-total" class="block text-sm font-semibold mb-1">Total incidents</label>
-                <input id="report-total" type="number" min="0" value="142" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              </div>
-              <div>
-                <label for="report-resolved" class="block text-sm font-semibold mb-1">Resolved</label>
-                <input id="report-resolved" type="number" min="0" value="128" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              </div>
-            </div>
-            <div>
-              <label for="report-top" class="block text-sm font-semibold mb-1">Top incident categories (comma-separated)</label>
-              <input id="report-top" type="text" value="Fire, Flood, Medical, Vehicular accident" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label for="report-notes" class="block text-sm font-semibold mb-1">Notes to include</label>
-              <textarea id="report-notes" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. new response protocol, training completed"></textarea>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="report-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Generate summary</button>
-              <button id="report-clear" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-xl transition" type="button">Clear</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow p-5">
-          <h3 class="font-bold text-lg mb-1">Draft summary <span class="text-xs font-normal text-slate-400">(editable)</span></h3>
-          <p class="text-sm text-slate-500 mb-4">Edit the draft, then copy or accept it for your records.</p>
-          <div id="report-empty" class="text-sm text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
-            No draft yet. Fill in the stats and press “Generate summary”.
-          </div>
-          <div id="report-result" class="hidden space-y-4">
-            <textarea id="report-draft" rows="12" class="w-full border border-slate-300 rounded-lg px-3 py-2 leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-            <div class="flex flex-wrap gap-2">
-              <button id="report-copy" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Copy draft</button>
-              <button id="report-accept" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Accept draft</button>
-            </div>
-            <p id="report-status" class="text-sm font-semibold hidden"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- HOTSPOT -->
-    <div id="tab-hotspot" class="tab-panel hidden">
+    <!-- ---------- CASE RECORDS ---------- -->
+    <div id="panel-records" class="tab-panel hidden">
       <div class="bg-white rounded-2xl shadow p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="font-bold text-lg mb-1">Hotspot advisor</h3>
-            <p class="text-sm text-slate-500">Simulated risk scores per barangay. Click a row for a targeted recommendation.</p>
+        <div class="flex flex-wrap gap-3 items-end mb-4">
+          <div class="flex-1 min-w-[180px]">
+            <label for="rec-search">Search</label>
+            <input id="rec-search" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="ID, description, location, caller…" />
           </div>
-          <button id="hotspot-run" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl transition" type="button">Refresh scores</button>
+          <div>
+            <label for="rec-filter-type">Type</label>
+            <select id="rec-filter-type" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+          </div>
+          <div>
+            <label for="rec-filter-status">Status</label>
+            <select id="rec-filter-status" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+          </div>
         </div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
               <tr class="text-left text-slate-500 border-b border-slate-200">
+                <th class="py-2 pr-3 font-semibold">Case ID</th>
+                <th class="py-2 pr-3 font-semibold">Date / time</th>
+                <th class="py-2 pr-3 font-semibold">Type</th>
                 <th class="py-2 pr-3 font-semibold">Barangay</th>
-                <th class="py-2 pr-3 font-semibold">Incidents (30d)</th>
-                <th class="py-2 pr-3 font-semibold">Risk score</th>
+                <th class="py-2 pr-3 font-semibold">Priority</th>
+                <th class="py-2 pr-3 font-semibold">Status</th>
                 <th class="py-2 font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody id="hotspot-body"></tbody>
+            <tbody id="rec-body"></tbody>
           </table>
         </div>
-        <div id="hotspot-advice" class="hidden mt-4 bg-sky-50 border border-sky-200 rounded-xl p-4">
-          <p class="text-sm font-semibold text-sky-800 mb-1" id="hotspot-advice-title"></p>
-          <p class="text-sm text-sky-900" id="hotspot-advice-text"></p>
-        </div>
+        <p id="rec-empty" class="hidden text-sm text-slate-400 text-center py-6">No records match your filters.</p>
       </div>
+
+      <div id="rec-detail" class="hidden bg-white rounded-2xl shadow p-5 mt-5"></div>
     </div>
-  </section>
 
-</main>
-
-<footer class="max-w-6xl mx-auto px-4 py-8 text-center text-xs text-slate-500">
-  CEDOC AI Prototype · Simulated AI for demonstration · All suggestions require human review.
-</footer>
-
-<script>
-(function () {
-  "use strict";
-
-  // ---------- helpers ----------
-  function $(id) { return document.getElementById(id); }
-  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-  function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
-  function show(el) { if (el) el.classList.remove("hidden"); }
-  function hide(el) { if (el) el.classList.add("hidden"); }
-  function showStatus(el, msg, ok) {
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.remove("hidden", "text-emerald-600", "text-red-600");
-    el.classList.add(ok ? "text-emerald-600" : "text-red-600");
-  }
-
-  var state = { user: null, tab: "triage" };
-
-  // ---------- views ----------
-  var views = { home: $("view-home"), login: $("view-login"), dashboard: $("view-dashboard") };
-
-  function setView(name) {
-    Object.keys(views).forEach(function (k) {
-      if (!views[k]) return;
-      views[k].classList.toggle("hidden", k !== name);
-    });
-    var loggedIn = !!state.user;
-    $("nav-home").classList.toggle("hidden", name === "home");
-    $("nav-dashboard").classList.toggle("hidden", !loggedIn || name === "dashboard");
-    $("nav-login").classList.toggle("hidden", loggedIn);
-    $("nav-logout").classList.toggle("hidden", !loggedIn);
-    if (name === "login") hide($("login-error"));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // ---------- auth ----------
-  $("login-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var user = $("login-user").value.trim();
-    var pass = $("login-pass").value;
-    var err = $("login-error");
-    if (!user) { showStatus(err, "Please enter a username.", false); return; }
-    if (pass.length < 4) { showStatus(err, "Password must be at least 4 characters.", false); return; }
-    state.user = user;
-    $("user-name").textContent = user;
-    $("login-pass").value = "";
-    hide(err);
-    setView("dashboard");
-    if (!hotspots.length) buildHotspots();
-  });
-
-  function logout() {
-    state.user = null;
-    setView("home");
-  }
-
-  // ---------- nav ----------
-  $("nav-home").addEventListener("click", function () { setView(state.user ? "dashboard" : "home"); });
-  $("nav-dashboard").addEventListener("click", function () { setView("dashboard"); });
-  $("nav-login").addEventListener("click", function () { setView("login"); });
-  $("nav-logout").addEventListener("click", logout);
-  $("home-cta").addEventListener("click", function () { setView(state.user ? "dashboard" : "login"); });
-  $("home-tour").addEventListener("click", function () {
-    var f = $("features");
-    if (f) f.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-
-  // ---------- tabs ----------
-  var tabs = document.querySelectorAll(".tab-btn");
-  var panels = { triage: $("tab-triage"), report: $("tab-report"), hotspot: $("tab-hotspot") };
-  tabs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      state.tab = btn.getAttribute("data-tab");
-      tabs.forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      Object.keys(panels).forEach(function (k) {
-        panels[k].classList.toggle("hidden", k !== state.tab);
-      });
-    });
-  });
-
-  // ---------- triage ----------
-  function simulateTriage(type, desc) {
-    var text = (desc || "").toLowerCase();
-    var score = 0;
-    if (/\b(trapped|injur|injur|unconscious|bleed|heavy|explosion|collapse|child|children|elderly)\b/.test(text)) score += 2;
-    if (/\b(fire|flood|smoke|gas|electric|shooting|armed)\b/.test(text)) score += 1;
-    if (/\b(no|minor|small|contained|safe)\b/.test(text)) score -= 1;
-
-    var priority = "Medium";
-    if (score >= 3) priority = "Critical";
-    else if (score === 2) priority = "High";
-    else if (score <= -1) priority = "Low";
-
-    var resourcesByType = {
-      fire: ["2 fire trucks", "1 ambulance", "Barangay response team", "Police for traffic control"],
-      flood: ["Rescue boat team", "1 ambulance", "Evacuation coordinators", "Relief goods team"],
-      medical: ["1 ambulance", "2 EMTs", "First-aid kit", "Traffic marshals"],
-      accident: ["1 ambulance", "Police traffic unit", "Tow / recovery service", "Road safety marshals"],
-      crime: ["Police patrol unit", "Barangay tanod team", "1 ambulance on standby", "Scene security"],
-      other: ["Barangay response team", "1 ambulance on standby", "Assessment team"]
-    };
-    var resources = (resourcesByType[type] || resourcesByType.other).slice();
-
-    var notes = [
-      "Suggested priority: " + priority + ".",
-      "Confirm location and access route before dispatch.",
-      "Verify number of people involved and hazards on scene.",
-      "Keep a human dispatcher in the loop for all decisions."
-    ];
-    if (priority === "Critical") {
-      notes.unshift("High-risk indicators detected — consider immediate multi-agency response.");
-    }
-
-    return { priority: priority, resources: resources.join("\n"), notes: notes.join("\n") };
-  }
-
-  $("triage-run").addEventListener("click", function () {
-    var type = $("triage-type").value;
-    var desc = $("triage-desc").value;
-    var result = simulateTriage(type, desc);
-    hide($("triage-empty"));
-    hide($("triage-status"));
-    show($("triage-result"));
-    $("triage-priority").value = result.priority;
-    $("triage-resources").value = result.resources;
-    $("triage-notes").value = result.notes;
-  });
-
-  $("triage-clear").addEventListener("click", function () {
-    $("triage-location").value = "";
-    $("triage-desc").value = "";
-    $("triage-type").value = "fire";
-    hide($("triage-result"));
-    hide($("triage-status"));
-    show($("triage-empty"));
-  });
-
-  $("triage-accept").addEventListener("click", function () {
-    showStatus($("triage-status"), "Accepted by " + state.user + " — triage recorded (demo only).", true);
-  });
-
-  $("triage-reject").addEventListener("click", function () {
-    hide($("triage-result"));
-    show($("triage-empty"));
-  });
-
-  // ---------- report ----------
-  $("report-run").addEventListener("click", function () {
-    var month = $("report-month").value;
-    var year = $("report-year").value || "2025";
-    var total = Math.max(0, parseInt($("report-total").value, 10) || 0);
-    var resolved = Math.max(0, parseInt($("report-resolved").value, 10) || 0);
-    if (resolved > total) resolved = total;
-    var top = $("report-top").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-    var extra = $("report-notes").value.trim();
-
-    var rate = total > 0 ? Math.round((resolved / total) * 100) : 0;
-    var open = total - resolved;
-
-    var lines = [];
-    lines.push("CEDOC Monthly Report — " + month + " " + year);
-    lines.push("");
-    lines.push("During " + month + " " + year + ", CEDOC recorded a total of " + total + " incident" + (total === 1 ? "" : "s") + ", of which " + resolved + " (" + rate + "%) were resolved.");
-    if (open > 0) {
-      lines.push("As of the end of the month, " + open + " incident" + (open === 1 ? " remains" : "s remain") + " open or under follow-up.");
-    } else {
-      lines.push("All recorded incidents for the month have been resolved.");
-    }
-    if (top.length) {
-      lines.push("");
-      lines.push("The most common incident categories were: " + top.join(", ") + ".");
-    }
-    if (rate >= 90) lines.push("Overall response performance was strong, with a high resolution rate.");
-    else if (rate >= 70) lines.push("Overall response performance was satisfactory, with room to improve on follow-up.");
-    else lines.push("Resolution rate was below target; review staffing and response times.");
-    if (extra) {
-      lines.push("");
-      lines.push("Notes: " + extra);
-    }
-    lines.push("");
-    lines.push("— Draft generated by CEDOC AI (simulated). Reviewed by " + (state.user || "staff") + ".");
-
-    hide($("report-empty"));
-    hide($("report-status"));
-    show($("report-result"));
-    $("report-draft").value = lines.join("\n");
-  });
-
-  $("report-clear").addEventListener("click", function () {
-    $("report-total").value = "0";
-    $("report-resolved").value = "0";
-    $("report-top").value = "";
-    $("report-notes").value = "";
-    hide($("report-result"));
-    hide($("report-status"));
-    show($("report-empty"));
-  });
-
-  $("report-copy").addEventListener("click", function () {
-    var ta = $("report-draft");
-    ta.select();
-    var copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(ta.value);
-        copied = true;
-      } else {
-        copied = document.execCommand("copy");
-      }
-    } catch (err) {
-      copied = false;
-    }
-    showStatus($("report-status"), copied ? "Draft copied to clipboard." : "Copy not available — please select and copy manually.", copied);
-  });
-
-  $("report-accept").addEventListener("click", function () {
-    showStatus($("report-status"), "Draft accepted by " + state.user + " — report finalized (demo only).", true);
-  });
-
-  // ---------- hotspots ----------
-  var barangays = ["San Roque", "Poblacion", "Santa Cruz", "San Jose", "Bayanihan", "Riverside", "Hilltop", "Market District"];
-  var hotspots = [];
-
-  function riskColor(score) {
-    if (score >= 75) return "#dc2626";
-    if (score >= 50) return "#f59e0b";
-    if (score >= 25) return "#eab308";
-    return "#22c55e";
-  }
-
-  function adviceFor(b) {
-    if (b.risk >= 75) {
-      return "High risk in " + b.name + ". Increase patrol and responder visibility, pre-position equipment, and schedule a community briefing this week.";
-    }
-    if (b.risk >= 50) {
-      return "Elevated risk in " + b.name + ". Review recent incident patterns, run a targeted safety check, and keep a standby team nearby.";
-    }
-    if (b.risk >= 25) {
-      return "Moderate risk in " + b.name + ". Maintain regular patrols and monitor incident trends weekly.";
-    }
-    return "Low risk in " + b.name + ". Continue routine monitoring and standard response readiness.";
-  }
-
-  function buildHotspots() {
-    hotspots = barangays.map(function (name) {
-      var incidents = randInt(0, 30);
-      var risk = Math.min(100, Math.round((incidents / 30) * 80 + randInt(0, 20)));
-      return { name: name, incidents: incidents, risk: risk };
-    });
-    hotspots.sort(function (a, b) { return b.risk - a.risk; });
-    renderHotspots();
-  }
-
-  function renderHotspots() {
-    var body = $("hotspot-body");
-    body.innerHTML = "";
-    hotspots.forEach(function (b) {
-      var tr = document.createElement("tr");
-      tr.className = "border-b border-slate-100 hover:bg-slate-50 cursor-pointer";
-      tr.setAttribute("tabindex", "0");
-      tr.setAttribute("role", "button");
-      tr.setAttribute("aria-label", "Show recommendation for " + b.name);
-
-      var td1 = document.createElement("td");
-      td1.className = "py-2 pr-3 font-semibold";
-      td1.textContent = b.name;
-
-      var td2 = document.createElement("td");
-      td2.className = "py-2 pr-3";
-      td2.textContent = String(b.incidents);
-
-      var td3 = document.createElement("td");
-      td3.className = "py-2 pr-3";
-      var wrap = document.createElement("div");
-      wrap.className = "flex items-center gap-2";
-      var track = document.createElement("div");
-      track.className = "bar-track w-32";
-      var fill = document.createElement("div");
-      fill.className = "bar-fill";
-      fill.style.width = b.risk + "%";
-      fill.style.background = riskColor(b.risk);
-      track.appendChild(fill);
-      var label = document.createElement("span");
-      label.className = "text-xs font-semibold text-slate-600";
-      label.textContent = b.risk;
-      wrap.appendChild(track);
-      wrap.appendChild(label);
-      td3.appendChild(wrap);
-
-      var td4 = document.createElement("td");
-      td4.className = "py-2";
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "text-sky-700 hover:text-sky-500 font-semibold text-xs";
-      btn.textContent = "View advice";
-      td4.appendChild(btn);
-
-      tr.appendChild(td1);
-      tr.appendChild(td2);
-      tr.appendChild(td3);
-      tr.appendChild(td4);
-
-      function select() {
-        $("hotspot-advice-title").textContent = b.name + " — risk " + b.risk + "/100";
-        $("hotspot-advice-text").textContent = adviceFor(b);
-        show($("hotspot-advice"));
-      }
-
-      tr.addEventListener("click", select);
-      btn.addEventListener("click", function (e) { e.stopPropagation(); select(); });
-      tr.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); }
-      });
-
-      body.appendChild(tr);
-    });
-  }
-
-  $("hotspot-run").addEventListener("click", function () {
-    buildHotspots();
-    hide($("hotspot-advice"));
-  });
-
-  // ---------- init ----------
-  buildHotspots();
-  setView("home");
-})();
-</script>
-</body>
-</html>
-
-
-// css/style.css
-.tab-btn {
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  background: #e2e8f0;
-  color: #334155;
-  transition: all 0.15s;
-}
-.tab-btn:hover { background: #cbd5e1; }
-.tab-btn.active { background: #0284c7; color: #fff; }
-.tab-btn:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }
-select, input, textarea { font-size: 1rem; }
-.bar-track { height: 0.75rem; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 9999px; transition: width 0.4s; }
-
-.nav-btn {
-  padding: 0.5rem 0.875rem;
-  border-radius: 0.625rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
-  transition: background 0.15s, color 0.15s;
-}
-.nav-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
-.nav-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-
-
-// js/app.js
-(function () {
-  const $ = (id) => document.getElementById(id);
-
-  // ---- In-memory session state (never persisted) ----
-  let currentUser = null;
-  const savedReports = [];
-
-  // ---- View routing ----
-  const views = {
-    home: $('view-home'),
-    login: $('view-login'),
-    dashboard: $('view-dashboard')
-  };
-
-  function showView(name) {
-    Object.keys(views).forEach((k) => views[k].classList.add('hidden'));
-    if (views[name]) views[name].classList.remove('hidden');
-    // top nav visibility
-    $('nav-dashboard').classList.toggle('hidden', !currentUser);
-    $('nav-login').classList.toggle('hidden', !!currentUser);
-    $('nav-logout').classList.toggle('hidden', !currentUser);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // ---- Tabs ----
-  const tabs = document.querySelectorAll('.tab-btn');
-  const panels = document.querySelectorAll('.tab-panel');
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabs.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      panels.forEach((p) => p.classList.add('hidden'));
-      const panel = $('tab-' + btn.dataset.tab);
-      if (panel) panel.classList.remove('hidden');
-    });
-  });
-
-  // ---- Navigation ----
-  $('nav-home').addEventListener('click', () => showView('home'));
-  $('nav-login').addEventListener('click', () => { resetLoginForm(); showView('login'); });
-  $('nav-dashboard').addEventListener('click', () => {
-    if (currentUser) showView('dashboard');
-    else showView('login');
-  });
-  $('nav-logout').addEventListener('click', () => {
-    currentUser = null;
-    showView('home');
-  });
-  $('home-cta').addEventListener('click', () => { resetLoginForm(); showView('login'); });
-  $('home-tour').addEventListener('click', () => {
-    const f = $('features');
-    if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  $('login-back').addEventListener('click', () => showView('home'));
-
-  // ---- Login ----
-  function resetLoginForm() {
-    $('login-user').value = '';
-    $('login-pass').value = '';
-    $('login-pass').type = 'password';
-    $('toggle-pass').textContent = 'Show';
-    $('login-error').classList.add('hidden');
-  }
-
-  $('toggle-pass').addEventListener('click', () => {
-    const pass = $('login-pass');
-    const showing = pass.type === 'text';
-    pass.type = showing ? 'password' : 'text';
-    $('toggle-pass').textContent = showing ? 'Show' : 'Hide';
-    pass.focus();
-  });
-
-  $('login-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const user = $('login-user').value.trim();
-    const pass = $('login-pass').value;
-    const err = $('login-error');
-    if (!user) {
-      err.textContent = 'Please enter a username.';
-      err.classList.remove('hidden');
-      $('login-user').focus();
-      return;
-    }
-    if (pass.length < 4) {
-      err.textContent = 'Password must be at least 4 characters.';
-      err.classList.remove('hidden');
-      $('login-pass').focus();
-      return;
-    }
-    err.classList.add('hidden');
-    currentUser = user;
-    showView('dashboard');
-  });
-
-  // ---- Helpers ----
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  }
-
-  // ---- Triage ----
-  const triageMap = {
-    Fire: { priority: 'Critical', resources: '2 fire trucks, 1 ambulance, 6 responders', note: 'Fire hazards pose immediate risk to life and property. Escalate to fire station and nearby barangays.' },
-    Flood: { priority: 'High', resources: '1 rescue boat, 4 responders, relief goods', note: 'Monitor water levels. Prepare evacuation routes and coordinate with barangay officials.' },
-    Medical: { priority: 'High', resources: '1 ambulance, 2 medics', note: 'Assess patient condition. Dispatch nearest medical unit immediately.' },
-    Crime: { priority: 'Medium', resources: '2 patrol officers, 1 patrol car', note: 'Secure the scene. Gather witness statements and coordinate with local police.' },
-    Accident: { priority: 'Medium', resources: '1 ambulance, 1 traffic officer', note: 'Clear traffic hazards and check for injuries. Document scene details.' }
-  };
-
-  $('triage-btn').addEventListener('click', () => {
-    const type = $('inc-type').value;
-    const base = triageMap[type] || triageMap.Medical;
-    $('triage-priority').value = base.priority;
-    $('triage-resources').value = base.resources;
-    $('triage-notes').value = base.note;
-    $('triage-empty').classList.add('hidden');
-    $('triage-result').classList.remove('hidden');
-    $('triage-accepted').classList.add('hidden');
-  });
-
-  $('triage-accept').addEventListener('click', () => {
-    const msg = $('triage-accepted');
-    msg.textContent = '✓ Accepted — priority: ' + $('triage-priority').value + ' (human reviewed)';
-    msg.classList.remove('hidden');
-  });
-
-  // ---- Monthly Report ----
-  function buildReport() {
-    const total = rnd(40, 120);
-    const critical = rnd(3, Math.min(12, total));
-    const minResolved = Math.max(0, Math.floor(total * 0.5));
-    const maxResolved = Math.max(minResolved, total - 5);
-    const resolved = rnd(minResolved, maxResolved);
-    const pending = total - resolved;
-    const cats = ['Fire', 'Flood', 'Medical', 'Crime', 'Accident'];
-    const breakdown = {};
-    let remaining = total;
-    cats.forEach((c, i) => {
-      const val = i === cats.length - 1 ? remaining : rnd(0, remaining);
-      breakdown[c] = val;
-      remaining -= val;
-    });
-    const colors = { Fire: '#e11d48', Flood: '#0284c7', Medical: '#059669', Crime: '#7c3aed', Accident: '#d97706' };
-    $('stat-total').textContent = total;
-    $('stat-critical').textContent = critical;
-    $('stat-resolved').textContent = resolved;
-    $('stat-pending').textContent = pending;
-
-    const box = $('report-breakdown');
-    box.innerHTML = '';
-    cats.forEach((c) => {
-      const pct = total ? Math.round((breakdown[c] / total) * 100) : 0;
-      const row = document.createElement('div');
-      row.innerHTML =
-        '<div class="flex justify-between text-xs mb-1"><span class="font-medium">' + c + '</span><span class="text-slate-500">' + breakdown[c] + ' (' + pct + '%)</span></div>' +
-        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + colors[c] + '"></div></div>';
-      box.appendChild(row);
-    });
-
-    const topCat = cats.slice().sort((a, b) => breakdown[b] - breakdown[a])[0];
-    const narrative =
-      'For the reporting period, CEDOC recorded a total of ' + total + ' incidents. ' +
-      'Of these, ' + critical + ' were classified as critical, ' + resolved + ' have been resolved, and ' + pending + ' remain pending. ' +
-      'The most common category was ' + topCat + '. ' +
-      'Coordination with barangay units and partner agencies continues to improve response times. ' +
-      'Recommend focusing resources on recurring incident types in high-frequency areas.';
-    $('report-narrative').value = narrative;
-    $('report-empty').classList.add('hidden');
-    $('report-result').classList.remove('hidden');
-    $('report-saved-msg').classList.add('hidden');
-    return { total, critical, resolved, pending, breakdown, narrative };
-  }
-
-  let lastReport = null;
-
-  $('report-gen').addEventListener('click', () => {
-    lastReport = buildReport();
-  });
-
-  $('report-save').addEventListener('click', () => {
-    if (!lastReport) { lastReport = buildReport(); }
-    const entry = {
-      title: 'Monthly Report',
-      date: new Date().toLocaleString(),
-      narrative: $('report-narrative').value,
-      stats: { total: lastReport.total, critical: lastReport.critical, resolved: lastReport.resolved, pending: lastReport.pending }
-    };
-    savedReports.unshift(entry);
-    renderSaved();
-    const msg = $('report-saved-msg');
-    msg.textContent = '✓ Saved to session (' + savedReports.length + ' report' + (savedReports.length > 1 ? 's' : '') + ').';
-    msg.classList.remove('hidden');
-  });
-
-  function renderSaved() {
-    const list = $('saved-list');
-    const empty = $('saved-empty');
-    list.innerHTML = '';
-    if (!savedReports.length) {
-      empty.classList.remove('hidden');
-      return;
-    }
-    empty.classList.add('hidden');
-    savedReports.forEach((r) => {
-      const card = document.createElement('div');
-      card.className = 'border border-slate-200 rounded-xl p-4';
-      card.innerHTML =
-        '<div class="flex justify-between items-start gap-2 mb-2">' +
-        '<div><div class="font-semibold">' + escapeHtml(r.title) + '</div><div class="text-xs text-slate-400">' + escapeHtml(r.date) + '</div></div>' +
-        '<div class="text-xs text-slate-500 text-right">Total ' + r.stats.total + ' · Crit ' + r.stats.critical + '</div>' +
-        '</div>' +
-        '<p class="text-sm text-slate-600">' + escapeHtml(r.narrative) + '</p>';
-      list.appendChild(card);
-    });
-  }
-
-  // ---- Hotspot ----
-  const barangays = ['San Isidro', 'Poblacion', 'Santa Cruz', 'Mabini', 'Rizal', 'Bagong Silang'];
-  const insights = {
-    'San Isidro': 'Elevated fire incidents on weekends. Recommend pre-positioning fire trucks and community fire-safety drives.',
-    'Poblacion': 'Highest overall volume due to commercial density. Increase patrol visibility during rush hours.',
-    'Santa Cruz': 'Flood-prone during heavy rain. Maintain drainage clearing and early-warning alerts.',
-    'Mabini': 'Medical emergencies spike at night. Ensure ambulance coverage after 8 PM.',
-    'Rizal': 'Minor accidents concentrated near the highway junction. Improve signage and lighting.',
-    'Bagong Silang': 'Crime reports rising in late evening. Coordinate with local police for foot patrols.'
-  };
-
-  $('hotspot-gen').addEventListener('click', () => {
-    const result = $('hotspot-result');
-    result.innerHTML = '';
-    const scored = barangays.map((b) => ({ name: b, score: rnd(30, 100) }))
-      .sort((a, b) => b.score - a.score);
-    const max = scored[0].score || 1;
-    scored.forEach((s) => {
-      const pct = Math.round((s.score / max) * 100);
-      const color = s.score >= 70 ? '#e11d48' : s.score >= 45 ? '#d97706' : '#059669';
-      const row = document.createElement('div');
-      row.className = 'border border-slate-200 rounded-xl p-4';
-      row.innerHTML =
-        '<div class="flex justify-between items-center mb-2">' +
-        '<span class="font-semibold">' + escapeHtml(s.name) + '</span>' +
-        '<span class="text-sm font-bold" style="color:' + color + '">Risk ' + s.score + '</span>' +
-        '</div>' +
-        '<div class="bar-track mb-2"><div class="bar-fill" style="width:' + pct + '%;background:' + color + '"></div></div>' +
-        '<p class="text-sm text-slate-600">' + escapeHtml(insights[s.name] || '') + '</p>';
-      result.appendChild(row);
-    });
-    $('hotspot-empty').classList.add('hidden');
-    result.classList.remove('hidden');
-  });
-
-  // ---- Init ----
-  showView('home');
-})();
-
-
-// media/logo.svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <path d="M32 12 L50 24 V40 L32 52 L14 40 V24 Z" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
-  <circle cx="32" cy="32" r="7" fill="#38bdf8"/>
-  <path d="M32 20 v6 M32 38 v6 M20 32 h6 M38 32 h6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-</svg>
+    <!-- ---------- AI TRIAGE ---------- -->
+    <div id="panel-triage" class="tab-panel hidden">
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl shadow p-5">
+          <h3 class="font-bold text-lg mb-1">Call intake &amp; AI triage</h3>
+          <p class="text-sm text-slate-500 mb-4">Enter the incident details. The assistant suggests a category, priority, hazard cues, and missing fields — you confirm before saving.</p>
+          <div class="space-y-4">
+            <div>
+              <label for="tri-desc">Incident description</label>
+              <textarea id="tri-desc" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="What happened? Who is involved? Any injuries, people trapped, smoke, or other hazards?"></textarea>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="tri-loc">Location / nearest landmark</label>
+                <input id="tri-loc" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="e.g. P. Guevarra St. near market" />
+              </div>
+              <div>
+                <label for="tri-brgy">Barangay</label>
+                <select id="tri-brgy" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <option value="">Select barangay…</
